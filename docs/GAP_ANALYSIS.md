@@ -104,3 +104,6 @@ Read in full this sitting: Jataka Parijata ch. 4 (rest), 5, 7 (rest), 8, 9, 11, 
   windows and per-person calibration. Still missing: the Tajika yearly chart beyond Muntha (year lord, sahams — needs
   Tajika Neelakanthi read in the Sanskrit), D10/D7 in the dossier, and finely dated events for calibration. On the
   owner's chart all five past events were caught but every one was a 2–3 year span, so the check carries no information.
+
+## 7 Dec 2026 - scope review and build
+A scope review against the full list of Jyotish branches (doc "What a Horoscope Can Cover, and What We're Missing") found four missing branches and ~30 smaller tools. Built the same day (docs/SYSTEM_DESIGN.md, "Build of 7 Dec 2026"): other dashas (BPHS 46 + PVR's Narayana family), Tajika annual chart, muhurta, South Indian matching, transit vedha, samhita/trade view, chart-linked remedies with Ishta devata and Pushkara degrees, 12 more reading headings including intimacy. Still open: Sarvatobhadra chakra, Kala dasha, Pushkara navamsa, Dagdha signs, Avayogi, Lajjitadi states (no reliable free source); verse-by-verse re-reading of the 7 Dec sources (browser); Saravali; Jaimini sutras and Tajika Neelakanthi (no free text). The evidence gap is unchanged: none of the new tools is tested.

@@ -144,3 +144,10 @@ Design note: docs/SYSTEM_DESIGN.md.
 
 ## 12. The gated road (13 Nov 2026) - every reading goes through `python3 -m engine.pipeline`
 preflight -> start -> verify -> gate -> send. No step is done by hand around the pipeline. Before the gate: make the review packet (`python3 -m engine.review packet COMPUTED DRAFT`), give it to a separate reviewer that has not seen the draft being written, and save its verdicts as JSON. Method and limits paragraphs (Parts 1 and 13) start with `> method:` so the linter does not ask them for tags. Table of steps and what each refuses: docs/SYSTEM_DESIGN.md.
+
+## 13. Tools added 7 Dec 2026 - where each sits in a reading
+- Worksheet sections 17-20 are written by `pipeline start`: other dashas (cross-checks only; Vimshottari stays the chief), the running annual chart, remedies tied to the chart, transit blocking points. Their findings (`X.*`) are `note` weight: seen, quoted where useful, never stated as tested.
+- Part 5 (now) may quote the running Narayana/Sudasa period and the annual chart's year lord as tradition; Part 12 may quote the annual chart for the next years (`python3 -m engine.tajika ... --year Y`); Part 13 takes remedies only from section 19 under the non-harm rules of kb/remedies/remedies.md.
+- Matching stage 2 now prints Ashtakoota AND the South Indian ten-point match; give both, with Vivahapatala's Moon-sign rule; never a verdict from a score alone.
+- A request for a good date goes to `python3 -m engine.muhurta`; give the top windows with their reasons and cautions in plain words; log the chosen time in the ledger (kind muhurta) with what was undertaken.
+- The script checklist now has 39 headings (`engine.complete`); the twelve new ones and how to speak of intimacy are in `kb/life-areas/added-subjects.md`.

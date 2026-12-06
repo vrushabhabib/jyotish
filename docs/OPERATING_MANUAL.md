@@ -58,6 +58,12 @@ The engine calculates and measures; the reader (Claude) interprets, asks and exp
 ## 6b. Fresh start (13 Nov 2026)
 All earlier chart files, readings, forecasts and the old ledger are in `data/archive/2026-11-13/` and are **not an input**. New readings use new birth data plus the person's own stored answers only. Rules: `kb/readings/full-reading-protocol.md` section 9.
 
+## 6c. The whole process on one page (7 Dec 2026)
+Run `python3 -m engine.pipeline tools` for the map of every tool and its step. Every worksheet now has sections 1-20 (17 other
+dashas, 18 running annual chart, 19 remedies, 20 transit blocking points). On demand: `engine.muhurta` (choosing a time),
+`engine.tajika --year Y`, `engine.samhita YEAR`, `engine.matching.porutham`, `engine.prashna`. Scripts must pass
+`engine.complete` with 39 headings. Sources and their authority: `kb/sources/added-2026-12-07.md`.
+
 ## 7. Roadmap
 State on the evening of 12 Nov 2026:
 - **Sources read in the Sanskrit:** Parashara (all 97 chapters), Phaladeepika (26 of 28; two excluded by rule), Brihat Jataka (all 28), Jataka Parijata (ch. 1-2 and the cited verses). Notes in `kb/sources/`, analysis in `kb/sources/ANALYSIS.md`.

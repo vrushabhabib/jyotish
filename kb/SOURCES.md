@@ -55,3 +55,12 @@ Not available as a clean free Sanskrit text (searched 12 Nov 2026) and therefore
 - **Saravali (Kalyanavarman):** FOUND free - the Nirnaya Sagar Press edition of 1928 (ed. V. Subrahmanya Shastri), page text at https://jainqq.org/pagetext/Saravali/009887/1 (pages 1 to about 268); a scan of the same edition is listed by the National Virtual Library of India. Not yet read: the page text can only be taken through the browser. Out of copyright by age; no licence statement on the page.
 - **Vriddha Yavana Jataka part two (ch. 40-71):** no free e-text found; a printed edition is on sale. Excluded by the source rule until a free copy turns up.
 - **Jaimini sutras:** only manuscript images (University of Pennsylvania, Ms. Coll. 390 items 700 and 706, adhyayas 1-2) and paid editions found. No clean free text yet. One search each - not exhaustive.
+
+## Added 7 Dec 2026 (see kb/sources/added-2026-12-07.md for the rules taken and how they were read)
+| Source | Used for | Terms |
+|---|---|---|
+| GRETIL (Goettingen): Varahamihira's Vivahapatala, Yogayatra, Tikanikayatra, Brihat Samhita, Brihat Jataka | muhurta, marriage timing, samhita | free scholarly e-texts; read through an agent with short Sanskrit anchors - to be re-read verse by verse |
+| P.V.R. Narasimha Rao, "Vedic Astrology: An Integrated Approach" (vedicastrologer.org) | Narayana family dashas, Sree lagna, Tajika, muhurta Table 79, remedies ch. 34, mundane ch. 35 | released free by the author; modern |
+| hindutone.com, onlinejyotish.com, jagannathhora.com | porutham, Rahu kalam, tara list, transit vedha pairs | free to read; modern practice, lowest authority |
+| Phaladeepika ch. 26, Kapoor's English (jyotishvidya.com PDF) | transit vedha | free to read; summary only - re-read in our Sanskrit copy |
+Still no free text (7 Dec 2026): Jaimini Upadesha Sutras, Tajika Neelakanthi, Muhurta Chintamani (manuscript images only), Prashna Marga, Uttara Kalamrita, Sarvartha Chintamani, Hora Ratna.

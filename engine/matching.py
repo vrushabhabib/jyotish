@@ -183,3 +183,58 @@ if __name__ == "__main__":
         print(f"{f['weight']:+d}  {f['factor']:<22} {f['finding']}")
     print("NET", bs["net"], "—", bs["read"])
     print(bs["source"])
+
+
+# --------------------------------------------------------------------------------------------------------------
+# South Indian ten-point match (porutham / dasha-koota). Built 7 Dec 2026 from hindutone.com (free; modern practice,
+# lowest authority - kb/sources/added-2026-12-07.md). Counts run from the girl's star to the boy's, the girl's star = 1.
+# The site itself says almanacs differ on Dinam, Stree-deergham and Rasi; the practice threshold it gives is five or six
+# agreeing, with Rajju required. Plus Varahamihira's own rule on the couple's Moon signs (Vivahapatala 25-26).
+# --------------------------------------------------------------------------------------------------------------
+RAJJU = {
+    "Siro (head)": {"Mrigashira", "Chitra", "Dhanishta"},
+    "Kantha (neck)": {"Rohini", "Ardra", "Hasta", "Swati", "Shravana", "Shatabhisha"},
+    "Nabhi (navel)": {"Krittika", "Punarvasu", "Uttara Phalguni", "Vishakha", "Uttara Ashadha", "Purva Bhadrapada"},
+    "Kati (waist)": {"Bharani", "Pushya", "Purva Phalguni", "Anuradha", "Purva Ashadha", "Uttara Bhadrapada"},
+    "Pada (feet)": {"Ashwini", "Ashlesha", "Magha", "Jyeshtha", "Mula", "Revati"},
+}
+VEDHA_PAIRS = [{"Ashwini", "Jyeshtha"}, {"Bharani", "Anuradha"}, {"Krittika", "Vishakha"}, {"Rohini", "Swati"},
+               {"Ardra", "Shravana"}, {"Punarvasu", "Uttara Ashadha"}, {"Pushya", "Purva Ashadha"}, {"Ashlesha", "Mula"},
+               {"Magha", "Revati"}, {"Purva Phalguni", "Uttara Bhadrapada"}, {"Uttara Phalguni", "Purva Bhadrapada"},
+               {"Hasta", "Shatabhisha"}, {"Mrigashira", "Chitra"}, {"Mrigashira", "Dhanishta"}, {"Chitra", "Dhanishta"}]
+_NAMES = [n["name"] for n in NAK_LIST]
+
+
+def _rajju(name): return next(k for k, v in RAJJU.items() if name in v)
+
+
+def porutham(boy, girl):
+    nb, ng = boy["janma_nakshatra"], girl["janma_nakshatra"]
+    count = (_NAMES.index(nb) - _NAMES.index(ng)) % 27 + 1
+    out = {}
+    out["Dinam"] = (count % 9 in (2, 4, 6, 8, 0), f"count {count}; remainder by 9 = {count % 9} (2, 4, 6, 8 or 0 agrees)")
+    gb, gg = _nak(boy)["gana"], _nak(girl)["gana"]
+    out["Ganam"] = (gb == gg or {gb, gg} == {"Deva", "Manushya"}, f"boy {gb}, girl {gg}")
+    out["Mahendram"] = (count in (4, 7, 10, 13, 16, 19, 22, 25), f"count {count} (4, 7, 10 ... 25 agrees)")
+    out["Stree-deergham"] = (count > 13, f"count {count} (more than 13 agrees; some accept more than 9)")
+    yb, yg = _nak(boy)["yoni"], _nak(girl)["yoni"]
+    out["Yoni"] = (frozenset((yb, yg)) not in ENEMY_YONI, f"boy {yb}, girl {yg}")
+    rc = (boy["moon_rashi"] - girl["moon_rashi"]) % 12 + 1
+    out["Rasi"] = (rc == 1 or (rc > 6 and rc != 8), f"girl's Moon sign to boy's = {rc} (same sign or beyond 6 agrees; 6/8 avoided; 2/12 a caution)")
+    lb, lg = RASHI_LORD[boy["moon_rashi"] - 1], RASHI_LORD[girl["moon_rashi"] - 1]
+    rel = _relation(lb, lg)
+    out["Rasi-adhipati"] = (rel in ("same", "friend"), f"{lb} and {lg}: {rel}")
+    vb, vg = _vashya_of(boy), _vashya_of(girl)
+    out["Vasya"] = (vb == vg, f"boy {vb}, girl {vg} (same group agrees - the sign-by-sign table was not in the source; ours)")
+    out["Rajju"] = (_rajju(nb) != _rajju(ng), f"boy {_rajju(nb)}, girl {_rajju(ng)} (same group does not agree)")
+    out["Vedha"] = ({nb, ng} not in VEDHA_PAIRS, f"{nb} / {ng}")
+    agree = sum(1 for v in out.values() if v[0])
+    rasi_rel = rc if rc <= 7 else 14 - rc
+    vp = ("6/8 relation - Vivahapatala 25 warns of enmity, unless the lords are friends (26)" if rc in (6, 8) and rel not in ("same", "friend")
+          else "6/8 relation, but the lords are friends - Vivahapatala 26 allows it" if rc in (6, 8)
+          else "7/7 relation - Vivahapatala 25: the greatest joy" if rc == 7 else f"{rc} from the girl's Moon sign")
+    return {"kootas": {k: {"agrees": v[0], "detail": v[1]} for k, v in out.items()}, "agree": agree, "of": 10,
+            "rajju_ok": out["Rajju"][0],
+            "verdict": ("acceptable by common practice" if agree >= 5 and out["Rajju"][0] else
+                        "Rajju fails - many families stop here" if not out["Rajju"][0] else "fewer than five agree"),
+            "vivahapatala": vp, "source": "hindutone.com (porutham); Vivahapatala 25-26"}

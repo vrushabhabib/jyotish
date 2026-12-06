@@ -106,3 +106,51 @@ def returns(view, birth: dt.date, upto: dt.date):
             if not first or (h - first[-1]).days > 700: first.append(h)
         out[body] = first
     return out
+
+
+# ------------------------------------------------------------------------------------------------------------
+# Gochara vedha - transits counted from the Moon and their blocking points (built 7 Dec 2026).
+# Favourable houses and blocking houses: Phaladeepika 26.2-8 as read through Kapoor's English (summary) - the
+# Saturn and Jupiter pairs are confirmed by jagannathhora.com; the pairs for the Sun and Mercury follow the common
+# table [?] (re-read PD 26 in the Sanskrit). Sun and Saturn do not block each other (jagannathhora; not seen in PD 26).
+# Rahu and Ketu: favourable 3, 6, 10, 11 (PD 26) / 3, 6, 11 (jagannathhora); no blocking point.
+# ------------------------------------------------------------------------------------------------------------
+VEDHA = {
+    "Sun": {3: 9, 6: 12, 10: 4, 11: 5},
+    "Moon": {1: 5, 3: 9, 6: 12, 7: 2, 10: 4, 11: 8},
+    "Mars": {3: 12, 6: 9, 11: 5},
+    "Mercury": {2: 5, 4: 3, 6: 9, 8: 1, 10: 8, 11: 12},
+    "Jupiter": {2: 12, 5: 4, 7: 3, 9: 10, 11: 8},
+    "Venus": {1: 8, 2: 7, 3: 1, 4: 10, 5: 9, 8: 5, 9: 11, 11: 6, 12: 3},
+    "Saturn": {3: 12, 6: 9, 11: 5},
+    "Rahu": {3: None, 6: None, 10: None, 11: None},
+    "Ketu": {3: None, 6: None, 10: None, 11: None},
+}
+NO_MUTUAL_VEDHA = {frozenset(("Sun", "Saturn"))}
+
+
+def gochara(moon_sign, day: dt.date):
+    """For each planet on `day`: house from the natal Moon, whether that house is favourable, and whether a planet in
+    the blocking house cancels it."""
+    S = {p: sign_on(p, day) for p in VEDHA}
+    H = {p: hfrom(S[p], moon_sign) for p in VEDHA}
+    out = {}
+    for p, h in H.items():
+        fav = h in VEDHA[p]
+        block = []
+        if fav and VEDHA[p][h]:
+            vh = VEDHA[p][h]
+            block = [q for q in VEDHA if q != p and H[q] == vh and frozenset((p, q)) not in NO_MUTUAL_VEDHA
+                     and q not in ("Rahu", "Ketu")]
+        out[p] = {"house_from_moon": h, "favourable": fav, "blocked_by": block,
+                  "net": "good" if fav and not block else "good but blocked" if fav else "not favourable"}
+    return out
+
+
+def gochara_markdown(moon_sign, day: dt.date):
+    g = gochara(moon_sign, day)
+    L = [f"Transits on {day.isoformat()} counted from the birth Moon, with blocking points (vedha; Phaladeepika 26 via English summary - untested):", "",
+         "| Planet | House from Moon | Result |", "|---|---|---|"]
+    for p, r in g.items():
+        L.append(f"| {p} | {r['house_from_moon']} | {r['net']}{(' by ' + ', '.join(r['blocked_by'])) if r['blocked_by'] else ''} |")
+    return "\n".join(L)

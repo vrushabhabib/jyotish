@@ -71,3 +71,18 @@ Re-running a step wipes the steps after it. `status` shows where every case stan
 | Writer checking his own work | review packet for a separate reviewer; record tied to the draft's hash | engine/review.py |
 | Private events lost on reset | private store outside this repo | engine/private_store.py - durable only once the separate private repository exists |
 | Wrong statements in my own source notes; unreviewed Sanskrit | NOT automated: text-quality grades flag damaged or convention-based rules; a second reader and scanned print editions are still needed | open |
+
+## Build of 7 Dec 2026 - everything missing from the scope review
+Map of every tool and its place on the road: `python3 -m engine.pipeline tools`.
+| Item | Module | Status |
+|---|---|---|
+| Eight conditional star dashas, Chakra, Sthira, Trikona, Drig (BPHS 46); Narayana, Lagna Kendradi, Sudasa, Sree lagna (PVR) | `engine/dashas_bphs.py`; worksheet section 17; register `X.*` | DONE - Narayana order checked against all 36 cells of PVR Table 40; Drig, Kendradi, Sudasa against PVR's examples; star-dasha totals against BPHS. Untested as predictors |
+| Annual chart (Tajika): year lord, Muntha, aspects, yogas, Harsha and Panchavargeeya bala, 36 sahams, Mudda and Patyayini | `engine/tajika.py`; section 18; `X.tajika_year` | DONE from PVR ch. 27-30 - Hadda part missing (flagged); Tajika Neelakanthi not available |
+| Choosing a time (muhurta): panchanga, Rahu kalam, tara, Moon strength, ten activity rule-sets, ranked windows with reasons | `engine/muhurta.py` | DONE - Varahamihira (VP, BY, BS) via agent reading + PVR Table 79; log chosen times in the ledger (kind muhurta) |
+| South Indian ten-point match + Vivahapatala 25-26 | `engine.matching.porutham` | DONE - modern web source; almanacs differ |
+| Transit blocking points (vedha) | `engine.transits.gochara`; section 20 | DONE - Phaladeepika 26 via English summary; Sun and Mercury pairs [?] |
+| World and trade view (Brihat Samhita 19, 41; mundane new-year charts) | `engine/samhita.py` | DONE - year lord is our convention |
+| Remedies tied to the chart, Ishta devata, Pushkara degrees | `engine/remedies.py`; section 19; `X.ishta`, `X.remedies` | DONE - BPHS 84 + PVR ch. 34; animal gifts not relayed |
+| Reading checklist: 12 more life headings incl. intimacy | `engine/complete.py` (39 headings); `kb/life-areas/added-subjects.md` | DONE |
+| Sarvatobhadra chakra, Kala dasha, Pushkara navamsa, Dagdha signs, Avayogi, Lajjitadi states | - | NOT BUILT - no reliable free source (listed in the register's NOT-computed block) |
+| Re-reading of the 7 Dec sources verse by verse | - | PENDING - needs the built-in browser |

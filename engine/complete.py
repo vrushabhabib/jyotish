@@ -41,6 +41,19 @@ ASPECTS = {
     "best and hardest periods": ["best", "hardest"],
     "predictions on record": ["prediction"],
     "what the chart cannot say": ["cannot say", "never said"],
+    # added 7 Dec 2026 - house subjects of BPHS 11-24 that had no heading of their own, and intimacy (12th house, 7th, Venus)
+    "legal matters and disputes": ["legal", "litigation", "court"],
+    "sudden events and hidden matters": ["sudden", "hidden matters", "obstacles"],
+    "luck, fortune and mentors": ["luck", "fortune", "mentor"],
+    "in-laws": ["in-law"],
+    "courage, own effort and communication": ["courage", "own effort", "communication"],
+    "intelligence, ideas and advice": ["intelligence", "ideas"],
+    "speech, food and family values": ["speech", "food"],
+    "elder siblings and wishes fulfilled": ["elder sibling", "wishes"],
+    "sleep, private life and letting go": ["sleep", "private life", "letting go"],
+    "looks and appearance": ["looks", "appearance"],
+    "government and authority": ["government", "authority", "officials"],
+    "intimacy and physical compatibility": ["intimacy", "physical compatibility"],
 }
 
 

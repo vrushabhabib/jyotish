@@ -6,6 +6,12 @@
     python3 -m engine.pipeline gate SLUG DRAFT.md --verdicts VERDICTS.json [--requester R --subject S]
     python3 -m engine.pipeline send SLUG DRAFT.md --out FINAL.md
     python3 -m engine.pipeline status [SLUG]
+    python3 -m engine.pipeline tools                           # the map of every tool and where it sits on the road
+
+Tools beside the road (added 7 Dec 2026), each run on demand for a case: engine.muhurta (choosing a time), engine.tajika
+(annual chart for any year), engine.samhita (world and trade view), engine.matching (Ashtakoota + porutham), engine.prashna
+(question charts). Their sections 17-20 (other dashas, the running annual chart, remedies, transit blocking points) are
+written into every worksheet by `start`.
 
 The case file data/cases/SLUG.json holds only the state of each step (no dated events), so any later chat can see where a
 case stands and what is still owed. Dated events live in the private store (engine/private_store.py), never in this repository.
@@ -59,7 +65,7 @@ def start(o):
     if o.events_before_chart != "yes":
         print("NOTE: dated events were not collected before the chart was shown - any dates this person now gives are anchored and will not count as evidence.")
     r = report.build(o.date, o.time, o.lat, o.lon, o.tz, o.name or o.slug, o.sex, o.window)
-    md = report.markdown(r, o.name or o.slug) + report.F.markdown(r["findings"]) + report.other_clocks_md(r)
+    md = report.markdown(r, o.name or o.slug) + report.F.markdown(r["findings"]) + report.other_clocks_md(r) + report.added_sections_md(r)
     os.makedirs(o.out, exist_ok=True); stem = os.path.join(o.out, f"{o.slug}_{o.date}")
     open(stem + ".worksheet.md", "w").write(md); json.dump(report.to_json(r), open(stem + ".computed.json", "w"))
     c = load(o.slug); fs = r["findings"]
@@ -127,6 +133,31 @@ def status(slug=None):
         if slug: print(json.dumps(c["steps"], indent=1))
 
 
+TOOLS = [
+    ("0 preflight", "python3 -m engine.pipeline preflight", "tests on both engines"),
+    ("1 intake", "data/intake/EVENTS_FORM.md; python3 -m engine.intake check FILE", "events BEFORE any chart statement"),
+    ("1b birth time", "python3 -m engine.rectify scan ...", "when the time is a window (Rule 22)"),
+    ("2 compute", "python3 -m engine.pipeline start SLUG ...", "worksheet sections 1-20 + findings register"),
+    ("2b synthesis", "python3 -m engine.synthesis DATE TIME LAT LON TZ --sex S --forecast N", "joined picture and windows (Rule 26)"),
+    ("2c annual chart", "python3 -m engine.tajika DATE TIME LAT LON TZ --year Y", "the year ahead, any year"),
+    ("2d matching", "engine.matching.ashtakoota / porutham / business_synastry", "two charts, stage 2 only when asked"),
+    ("3 verify", "python3 -m engine.pipeline verify SLUG", "8+ scored checking questions"),
+    ("4 script", "python3 -m engine.complete SCRIPT.md [--prose]", "39 life headings, good/challenge/why/how, prose"),
+    ("5 ledger", "python3 -m engine.ledger add ...", "every dated forward statement BEFORE it is spoken"),
+    ("6 gate", "python3 -m engine.pipeline gate SLUG DRAFT.md --verdicts V.json", "findings check, linter, independent review"),
+    ("7 send", "python3 -m engine.pipeline send SLUG DRAFT.md --out FINAL.md; tools/pdf/build.sh", "PDF in the 13-part form"),
+    ("on demand", "python3 -m engine.muhurta ACTIVITY FROM TO --place LAT LON TZ --birth ...", "choosing a time; log the chosen time (kind muhurta)"),
+    ("on demand", "python3 -m engine.prashna \"question\" --category ... --log", "question charts, logged before the outcome"),
+    ("on demand", "python3 -m engine.samhita YEAR", "world and trade view"),
+    ("on demand", "python3 -m engine.remedies DATE TIME LAT LON TZ", "remedies tied to the chart (also worksheet section 19)"),
+    ("monthly / on request", "python3 -m engine.ledger report", "score what has matured"),
+]
+
+
+def tools_md():
+    return "\n".join(["| Step | Command | What it guards or gives |", "|---|---|---|"] + [f"| {a} | `{b}` | {c} |" for a, b, c in TOOLS])
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("preflight")
@@ -136,7 +167,9 @@ def main(argv=None):
     g = sub.add_parser("gate"); g.add_argument("slug"); g.add_argument("draft"); g.add_argument("--verdicts"); g.add_argument("--requester"); g.add_argument("--subject")
     d = sub.add_parser("send"); d.add_argument("slug"); d.add_argument("draft"); d.add_argument("--out", required=True)
     t = sub.add_parser("status"); t.add_argument("slug", nargs="?")
+    sub.add_parser("tools")
     o = ap.parse_args(argv)
+    if o.cmd == "tools": print(tools_md()); return 0
     if o.cmd == "preflight": return 0 if preflight() else 1
     if o.cmd == "start": start(o); return 0
     if o.cmd == "verify": return 0 if verify(o) else 1

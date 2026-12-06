@@ -530,6 +530,30 @@ def other_clocks_md(r):
     return "\n".join(L) + "\n"
 
 
+def added_sections_md(r):
+    """Sections 17-20, built 7 Dec 2026: other dashas, the annual chart, remedies, transit blocking points."""
+    c = r["chart"]; L = []
+    for title, fn in (("17", lambda: __import__("engine.dashas_bphs", fromlist=["markdown"]).markdown(c)),
+                      ("18", lambda: __import__("engine.tajika", fromlist=["markdown"]).markdown(c, _tajika_year(c))),
+                      ("19", lambda: __import__("engine.remedies", fromlist=["markdown"]).markdown(c)),
+                      ("20", lambda: "\n## 20. Transits from the Moon with blocking points (built 7 Dec 2026)\n\n" +
+                       __import__("engine.transits", fromlist=["gochara_markdown"]).gochara_markdown(c["planets"]["Moon"]["rashi"], dt.date.today()))):
+        try:
+            L.append(fn())
+        except Exception as e:                                  # noqa: BLE001
+            L.append(f"\n(section {title} failed: {e})\n")
+    L.append("\nAlso available for this person, outside the worksheet: `python3 -m engine.muhurta ACTIVITY FROM TO --place ... --birth ...` "
+             "(choosing a time), `python3 -m engine.tajika ... --year Y` (any year), `python3 -m engine.samhita YEAR` (world and trade), "
+             "and `engine.matching.porutham` (South Indian ten-point match).\n")
+    return "\n".join(L) + "\n"
+
+
+def _tajika_year(c):
+    """The Tajika year now running: the one that began at the last birthday."""
+    b = c["input"]["local"]; today = dt.date.today()
+    return today.year if (today.month, today.day) >= (b.month, b.day) else today.year - 1
+
+
 def to_json(r):
     def clean(o):
         if isinstance(o, dict): return {str(k): clean(x) for k, x in o.items() if k not in ("view", "dasha_tree", "contributors")}
@@ -571,6 +595,7 @@ def main(argv=None):
         md += "\n## 14. Cross-check against the supplied PDF\n\n```\n" + json.dumps(check, indent=1, default=str)[:3000] + "\n```\n"
     md += F.markdown(r["findings"])
     md += other_clocks_md(r)
+    md += added_sections_md(r)
     if o.out:
         os.makedirs(o.out, exist_ok=True)
         stem = os.path.join(o.out, f"{name.lower().replace(' ', '-')}_{date}")

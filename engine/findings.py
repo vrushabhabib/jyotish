@@ -77,6 +77,20 @@ RULES = {
     "strength_count": {"text_quality": "clean text; THRESHOLDS OURS", "source": "Vriddha Yavana Jataka ch. 17-23", "status": "chance", "what": "count of strength parts as a good/bad rule for a period - tested 13 Nov 2026: 3 of 10 against 5.7 for wrong charts, at chance (thresholds ours)"},
     "house_lords_in_houses_vyj": {"source": "Vriddha Yavana Jataka part two, ch. 40-71", "status": "pending", "what": "not read - searched 13 Nov 2026: no free e-text found; only a printed edition for sale, which the source rule excludes"},
     "saravali": {"source": "Saravali of Kalyanavarman, Nirnaya Sagar Press edition (1928), page text at jainqq.org/pagetext/Saravali/009887/1 to 268", "status": "pending", "what": "FOUND free online 13 Nov 2026, NOT yet read - about 268 pages, needs the browser"},
+    "dashas_bphs": {"text_quality": "BPHS clean; Narayana family from PVR (modern)", "source": "BPHS 46; PVR ch. 18-21", "status": "text", "what": "seven conditional star dashas, Chakra, Sthira, Trikona, Drig, Narayana, Lagna Kendradi, Sudasa - built 7 Dec 2026, untested; Vimshottari stays the chief"},
+    "tajika": {"text_quality": "modern (PVR ch. 27-30); Hadda table not extracted", "source": "PVR ch. 27-30", "status": "text", "what": "annual chart: year lord, Muntha, Tajika yogas, sahams, Mudda and Patyayini dashas - built 7 Dec 2026, untested"},
+    "muhurta": {"text_quality": "read through an agent from GRETIL; PVR table extraction scrambled", "source": "Vivahapatala; Yogayatra; Brihat Samhita 97-99; PVR ch. 36", "status": "text", "what": "choosing a time (engine.muhurta) - built 7 Dec 2026, untested; log chosen times in the ledger"},
+    "porutham": {"text_quality": "modern web source; almanacs differ", "source": "hindutone.com; Vivahapatala 25-26", "status": "text", "what": "South Indian ten-point match - built 7 Dec 2026"},
+    "gochara_vedha": {"text_quality": "Phaladeepika 26 via English summary; Sun and Mercury pairs [?]", "source": "Phaladeepika 26; jagannathhora.com", "status": "text", "what": "transit blocking points - built 7 Dec 2026, untested"},
+    "samhita": {"text_quality": "read through an agent; manuscript variants", "source": "Brihat Samhita 19, 41; PVR ch. 35", "status": "text", "what": "world and trade view by year (engine.samhita) - built 7 Dec 2026; which planet rules a year is our convention"},
+    "remedies_linked": {"text_quality": "BPHS 84 clean; gem rule and deities modern (PVR ch. 34)", "source": "BPHS 84; PVR ch. 34", "status": "text", "what": "remedies tied to the running periods and functional benefics, Ishta devata, Pushkara degrees - built 7 Dec 2026"},
+    "verify_added_sources": {"source": "Vivahapatala, Yogayatra, Brihat Samhita (GRETIL); Phaladeepika 26", "status": "pending", "what": "rules of 7 Dec 2026 were read through an agent with short Sanskrit anchors, not verse by verse by us - re-read in the built-in browser"},
+    "tajika_neelakanthi": {"source": "Tajika Neelakanthi", "status": "pending", "what": "no free text found (searched 7 Dec 2026); the annual chart rests on PVR only"},
+    "muhurta_chintamani": {"source": "Muhurta Chintamani", "status": "pending", "what": "only manuscript images (UPenn Ms. Coll. 390 item 693 and others); no clean free text"},
+    "sarvatobhadra": {"source": "Sarvatobhadra chakra (Narapati Jayacharya)", "status": "pending", "what": "not built - the only free description (Wikipedia) is garbled for the grid"},
+    "kala_dasha": {"source": "BPHS 46.44-49", "status": "pending", "what": "not built - the scaling verse is unclear in our copy"},
+    "small_points": {"source": "various", "status": "pending", "what": "Pushkara navamsa list, Dagdha signs, Avayogi point, Lajjitadi states: no free source found 7 Dec 2026"},
+    "prashna_marga": {"source": "Prashna Marga; Uttara Kalamrita; Sarvartha Chintamani; Hora Ratna", "status": "pending", "what": "no free text found"},
     "jaimini": {"source": "Jaimini (Upadesha) sutras", "status": "pending", "what": "not read - only manuscript images (UPenn Ms. Coll. 390 items 700, 706) and paid editions found; no clean free text yet"},
     # --- the calendar and the tables (added 13 Nov 2026: a reading may only state what is in the register) -----
     "period_link": {"text_quality": "calculation; link rule ours (antar-event-rules.md Rule 1)", "source": "BPHS 46 (Vimshottari), 52-60 (sub-lord's house from the dasha lord); engine link test", "status": "hint",
@@ -339,6 +353,42 @@ def other_clocks(r, out):
             _f(out, "K.lifespan", 5, "note", "Life-span dasha: not usable for this chart at this date. This is a limit of the method (Varahamihira's own objection, Brihat Jataka 7.7-8) and says nothing about the person.", "lifespan_dasha")
 
 
+def added(r, out):
+    """Findings from the tools built 7 Dec 2026 - all 'note' weight: they must be seen, never stated as tested."""
+    import datetime as _dt
+    c = r["chart"]; now = _dt.datetime.now(c["input"]["local"].tzinfo)
+    try:
+        from engine import dashas_bphs as DB
+        d = DB.all_dashas(c)
+        for x in d["sign"]:
+            cur = DB.current(x["periods"], now)
+            if cur: _f(out, f"X.{x['name'].replace(' ', '_')}", 5, "note", f"{x['name']} dasha now: {cur['sign_name']} to {cur['to'].date()} ({x['source']}; untested cross-check).", "dashas_bphs", sign=cur["sign"])
+        for n in d["applicable"]:
+            if n in d["star"]:
+                cur = DB.current(d["star"][n]["periods"], now)
+                if cur: _f(out, f"X.{n}", 5, "note", f"{n} dasha applies to this chart (BPHS 46): {cur['lord']} now, to {cur['to'].date()}.", "dashas_bphs", lord=cur["lord"])
+        sl = d["sree_lagna"]
+        _f(out, "X.sree_lagna", 2, "note", f"Sree lagna in {sl['sign_name']}, house {sl['house']} (PVR ch. 5).", "dashas_bphs", sign=sl["sign"])
+    except Exception as e:                                       # noqa: BLE001
+        _f(out, "X.dashas_failed", 13, "note", f"other dashas not computed: {e}", "dashas_bphs")
+    try:
+        from engine import tajika as TJ
+        b = c["input"]["local"]; y = now.year if (now.month, now.day) >= (b.month, b.day) else now.year - 1
+        t = TJ.year_report(c, y)
+        _f(out, "X.tajika_year", 12, "note", f"Annual chart from {t['chart']['moment'].date()}: year lord {t['year_lord']}; Muntha in house {t['muntha_house_from_year_lagna']} of the year's chart ({TJ.MUNTHA_EFFECT.get(t['muntha_house_from_year_lagna'], '')}). PVR ch. 27-30; untested.", "tajika", lord=t["year_lord"])
+    except Exception as e:                                       # noqa: BLE001
+        _f(out, "X.tajika_failed", 13, "note", f"annual chart not computed: {e}", "tajika")
+    try:
+        from engine import remedies as RM
+        sg = RM.suggest(c)
+        _f(out, "X.ishta", 13, "note", f"Ishta devata by PVR's rule: {sg['ishta']['deity']} ({sg['ishta']['planet']}).", "remedies_linked")
+        _f(out, "X.remedies", 13, "note", "Remedies tied to the running periods and functional benefics: " + ", ".join(x["planet"] for x in sg["rows"]) +
+           (f"; gems never to wear: {', '.join(sg['avoid_gems'])}" if sg["avoid_gems"] else "") + ". Optional, free first, no tested effect.", "remedies_linked")
+        if sg["pushkara"]: _f(out, "X.pushkara", 2, "note", f"On a Pushkara degree (Jataka Parijata 1.58): {', '.join(sg['pushkara'])}.", "remedies_linked")
+    except Exception as e:                                       # noqa: BLE001
+        _f(out, "X.remedies_failed", 13, "note", f"remedies not computed: {e}", "remedies_linked")
+
+
 def pending():
     return [{"rule": k, **x} for k, x in RULES.items() if x["status"] == "pending"]
 
@@ -419,7 +469,7 @@ def timeline(r, out):
 
 def build(r):
     out = []
-    for fn in (planets, strengths, houses, grid, breakers, disagreements, named, other_clocks, timeline):
+    for fn in (planets, strengths, houses, grid, breakers, disagreements, named, other_clocks, timeline, added):
         fn(r, out)
     ids = [f["id"] for f in out]
     assert len(ids) == len(set(ids)), "duplicate finding id: " + ", ".join(sorted({i for i in ids if ids.count(i) > 1}))
