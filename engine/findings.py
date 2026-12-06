@@ -84,12 +84,16 @@ RULES = {
     "gochara_vedha": {"text_quality": "Phaladeepika 26 via English summary; Sun and Mercury pairs [?]", "source": "Phaladeepika 26; jagannathhora.com", "status": "text", "what": "transit blocking points - built 7 Dec 2026, untested"},
     "samhita": {"text_quality": "read through an agent; manuscript variants", "source": "Brihat Samhita 19, 41; PVR ch. 35", "status": "text", "what": "world and trade view by year (engine.samhita) - built 7 Dec 2026; which planet rules a year is our convention"},
     "remedies_linked": {"text_quality": "BPHS 84 clean; gem rule and deities modern (PVR ch. 34)", "source": "BPHS 84; PVR ch. 34", "status": "text", "what": "remedies tied to the running periods and functional benefics, Ishta devata, Pushkara degrees - built 7 Dec 2026"},
+    "bphs_houses": {"text_quality": "BPHS 11-23, 32, 80; Brihat Jataka 10, 24; JP 15 - from our own Sanskrit readings; some steps ours", "source": "BPHS 11-23, 32, 80; BJ 10, 24; JP 15; PD 15", "status": "text", "what": "house-chapter combinations, houses from their significator, fixed significators, source of income, appearance, women's-chart verses - built 7 Dec 2026, untested"},
+    "jaimini_results": {"text_quality": "BPHS 29-30, 33, 37, 39-40, 79 from our readings; 14 conventions ours", "source": "BPHS 29, 30, 33, 37, 39, 40, 79; BJ 15", "status": "text", "what": "karakamsa, arudha, upapada results, graha arudha, ruler connections, remaining raja yogas, Moon yoga, renunciation details - built 7 Dec 2026, untested"},
+    "dasha_reading": {"text_quality": "BPHS 50; BJ 8; PD 20; JP 2, 18 - several conventions ours", "source": "BPHS 50; BJ 8; PD 20; JP 18", "status": "text", "what": "grades of periods, chart at the start of a period, star-count rules, sign-dasha reading rules, ten states, thirds of a period - built 7 Dec 2026, untested"},
+    "chart_extras": {"text_quality": "BPHS 6, 7, 31, 70, 76, 77; PD 26; conventions ours", "source": "BPHS 6-7, 31, 70, 76-77; PD 8-9, 18, 26; BJ 14-22", "status": "text", "what": "graded divisional dignities, Vimshopaka second measure, temperament and qualities, transit refinements, Ashtakavarga days and karaka houses, father's-chart reading, lookups, argala refinements - built 7 Dec 2026, untested"},
     "verify_added_sources": {"source": "Vivahapatala, Yogayatra, Brihat Samhita (GRETIL); Phaladeepika 26", "status": "pending", "what": "rules of 7 Dec 2026 were read through an agent with short Sanskrit anchors, not verse by verse by us - re-read in the built-in browser"},
     "tajika_neelakanthi": {"source": "Tajika Neelakanthi", "status": "pending", "what": "no free text found (searched 7 Dec 2026); the annual chart rests on PVR only"},
     "muhurta_chintamani": {"source": "Muhurta Chintamani", "status": "pending", "what": "only manuscript images (UPenn Ms. Coll. 390 item 693 and others); no clean free text"},
     "sarvatobhadra": {"source": "Sarvatobhadra chakra (Narapati Jayacharya)", "status": "pending", "what": "not built - the only free description (Wikipedia) is garbled for the grid"},
     "kala_dasha": {"source": "BPHS 46.44-49", "status": "pending", "what": "not built - the scaling verse is unclear in our copy"},
-    "small_points": {"source": "various", "status": "pending", "what": "Pushkara navamsa list, Dagdha signs, Avayogi point, Lajjitadi states: no free source found 7 Dec 2026"},
+    "small_points": {"source": "various", "status": "pending", "what": "Pushkara navamsa list, Dagdha signs, Avayogi point: no free source found 7 Dec 2026 (Lajjitadi = BPHS 45 six moods, already computed). Also not built: Manduka and Panchasvara dashas (step pattern / vowel table not in our notes)"},
     "prashna_marga": {"source": "Prashna Marga; Uttara Kalamrita; Sarvartha Chintamani; Hora Ratna", "status": "pending", "what": "no free text found"},
     "jaimini": {"source": "Jaimini (Upadesha) sutras", "status": "pending", "what": "not read - only manuscript images (UPenn Ms. Coll. 390 items 700, 706) and paid editions found; no clean free text yet"},
     # --- the calendar and the tables (added 13 Nov 2026: a reading may only state what is in the register) -----
@@ -389,6 +393,19 @@ def added(r, out):
         _f(out, "X.remedies_failed", 13, "note", f"remedies not computed: {e}", "remedies_linked")
 
 
+def added_round2(r, out):
+    """Findings of the second round of 7 Dec 2026 (modules built from the coverage audit). All 'note' weight."""
+    c = r["chart"]
+    for mod, kw in (("bphs_houses", {"sex": r.get("sex")}), ("jaimini_results", {}), ("dasha_reading", {}), ("chart_extras", {})):
+        try:
+            m = __import__(f"engine.{mod}", fromlist=["findings"])
+            for f in m.findings(c, **kw):
+                if f["id"] in {x["id"] for x in out}: continue
+                _f(out, f["id"], f["part"], "note", f["text"], mod)
+        except Exception as e:                                   # noqa: BLE001
+            _f(out, f"X.{mod}_failed", 13, "note", f"{mod} not computed: {e}", mod if mod in RULES else "dashas_bphs")
+
+
 def pending():
     return [{"rule": k, **x} for k, x in RULES.items() if x["status"] == "pending"]
 
@@ -469,7 +486,7 @@ def timeline(r, out):
 
 def build(r):
     out = []
-    for fn in (planets, strengths, houses, grid, breakers, disagreements, named, other_clocks, timeline, added):
+    for fn in (planets, strengths, houses, grid, breakers, disagreements, named, other_clocks, timeline, added, added_round2):
         fn(r, out)
     ids = [f["id"] for f in out]
     assert len(ids) == len(set(ids)), "duplicate finding id: " + ", ".join(sorted({i for i in ids if ids.count(i) > 1}))

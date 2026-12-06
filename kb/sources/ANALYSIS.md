@@ -140,11 +140,11 @@ Deliberately not computed, with the reason
 |---|---|
 | Length of life by any method (BPHS 43-44; Brihat Jataka 7; PD 13) and manner of death (BPHS 44; Brihat Jataka 25; PD 17) | never stated in a reading; Varahamihira himself calls the span arithmetic faulty (7.7-8, 7.13) |
 | Ashtakavarga reductions (BPHS 67-69) and the lagna's own table (66.61-68) | their stated use is span of life and bereavement timing |
-| Kalachakra dasha (BPHS 46.52-100, PD 22) | sequences decoded and on file; needs the Moon's star-quarter to the minute; Parashara keeps Vimshottari as chief |
+| Kalachakra dasha (BPHS 46.52-100, PD 22) | BUILT 13 Nov 2026 (engine/dashas_classical.py, worksheet section 16); needs the Moon's star-quarter to the minute; Parashara keeps Vimshottari as chief |
 | Twelve activity states (BPHS 45.30-39) | coded (`activity_states`) but not printed: the verse's ghati count is ambiguous, the result changes every 24 minutes and the sub-states need the name's first sound |
 | Body marks, moles (BPHS 81-82), character labels on women (BPHS 80.8-16; Brihat Jataka 24.3-7), child's sex or number | excluded by the project's rules |
 | The six further curse groups of BPHS 83 | flags that are never stated to a person; widening them adds only silent flags |
-| Narayana dasha | not in any text read; it comes from modern books that are in copyright, so by the source rule it is not adopted |
+| Narayana dasha | not in any text read; BUILT 7 Dec 2026 from P.V.R. Narasimha Rao's textbook, which the author released free (engine/dashas_bphs.py; checked against his Table 40) - modern, lower authority |
 
 What cannot be closed from a desk
 1. **Jaimini's sutras and Saravali**: no clean free Sanskrit text found. If one is supplied, the same reading is owed to them.

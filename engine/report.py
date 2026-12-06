@@ -531,13 +531,18 @@ def other_clocks_md(r):
 
 
 def added_sections_md(r):
-    """Sections 17-20, built 7 Dec 2026: other dashas, the annual chart, remedies, transit blocking points."""
+    """Sections 17-24, built 7 Dec 2026: other dashas, the annual chart, remedies, transit blocking points, house chapters,
+    karakamsa/arudha/upapada results, how to read the periods, strength grades/temperament/transit refinements/lookups."""
     c = r["chart"]; L = []
     for title, fn in (("17", lambda: __import__("engine.dashas_bphs", fromlist=["markdown"]).markdown(c)),
                       ("18", lambda: __import__("engine.tajika", fromlist=["markdown"]).markdown(c, _tajika_year(c))),
                       ("19", lambda: __import__("engine.remedies", fromlist=["markdown"]).markdown(c)),
                       ("20", lambda: "\n## 20. Transits from the Moon with blocking points (built 7 Dec 2026)\n\n" +
-                       __import__("engine.transits", fromlist=["gochara_markdown"]).gochara_markdown(c["planets"]["Moon"]["rashi"], dt.date.today()))):
+                       __import__("engine.transits", fromlist=["gochara_markdown"]).gochara_markdown(c["planets"]["Moon"]["rashi"], dt.date.today())),
+                      ("21", lambda: __import__("engine.bphs_houses", fromlist=["markdown"]).markdown(c, r.get("sex"))),
+                      ("22", lambda: __import__("engine.jaimini_results", fromlist=["markdown"]).markdown(c)),
+                      ("23", lambda: __import__("engine.dasha_reading", fromlist=["markdown"]).markdown(c)),
+                      ("24", lambda: __import__("engine.chart_extras", fromlist=["markdown"]).markdown(c))):
         try:
             L.append(fn())
         except Exception as e:                                  # noqa: BLE001

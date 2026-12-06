@@ -86,3 +86,13 @@ Map of every tool and its place on the road: `python3 -m engine.pipeline tools`.
 | Reading checklist: 12 more life headings incl. intimacy | `engine/complete.py` (39 headings); `kb/life-areas/added-subjects.md` | DONE |
 | Sarvatobhadra chakra, Kala dasha, Pushkara navamsa, Dagdha signs, Avayogi, Lajjitadi states | - | NOT BUILT - no reliable free source (listed in the register's NOT-computed block) |
 | Re-reading of the 7 Dec sources verse by verse | - | PENDING - needs the built-in browser |
+
+### Round 2 of 7 Dec 2026 - from an independent coverage audit (52 gaps found, 35 buildable from our notes)
+| Item | Module | Worksheet |
+|---|---|---|
+| House chapters BPHS 12-23 (114 combinations), houses from their significator, fixed significators, source of income (BJ 10, JP 15), appearance pointers, women's-chart verses (non-moral, non-health), Moon on a JP 1.57 degree (internal) | `engine/bphs_houses.py` | 21, `BH.*` |
+| Karakamsa results (BPHS 33), arudha (29) and upapada (30) results, graha arudha, ruler connections (40), remaining raja yogas (39), Moon yoga (37.2-4), renunciation details (79.9-13, BJ 15) | `engine/jaimini_results.py` | 22, `JR.*` |
+| Reading the periods: BPHS 50 sign-dasha rules, grades (complete ... empty), chart at the start of a period, star-count rules, JP ten states, thirds of a period | `engine/dasha_reading.py` | 23, `DR.*` |
+| Karaka, Yogardha, Parashara's Kendradi (lagna and AK), Rashi-in-star, Tara, Ashtakavarga, Naisargika, Varnada dashas; five Vimshottari levels; Parashara's Chara sub-order with paka/bhoga; Sudarshana months and steps | `engine/dashas_bphs.py` | 17 |
+| Graded divisional dignities, Vimshopaka second measure, temperament (BPHS 76), qualities (77) + matching rule, transit refinements (PD 26), Ashtakavarga avoid-days and karaka houses (BPHS 70), father's chart, lookups, argala refinements, bhava bala / houses from Sun / D40-D45 printed | `engine/chart_extras.py` | 24, `CE.*` |
+Not built and why: Manduka and Panchasvara (step pattern / vowel table not in our notes); D60 named parts (names not in notes); PVR's extra divisions D5-D150 and drekkana variants (no rules in notes); Tajika Hadda table and remaining Tajika yogas (tables not extracted). Excluded on purpose: every length-of-life, death, illness, children-count and moral-label method (listed inside each module's EXCLUDED).

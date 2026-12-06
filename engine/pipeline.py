@@ -11,7 +11,8 @@
 Tools beside the road (added 7 Dec 2026), each run on demand for a case: engine.muhurta (choosing a time), engine.tajika
 (annual chart for any year), engine.samhita (world and trade view), engine.matching (Ashtakoota + porutham), engine.prashna
 (question charts). Their sections 17-20 (other dashas, the running annual chart, remedies, transit blocking points) are
-written into every worksheet by `start`.
+written into every worksheet by `start`, and since round 2 also sections 21-24 (house chapters, karakamsa/arudha/upapada,
+reading the periods, strength grades/temperament/transit refinements).
 
 The case file data/cases/SLUG.json holds only the state of each step (no dated events), so any later chat can see where a
 case stands and what is still owed. Dated events live in the private store (engine/private_store.py), never in this repository.
@@ -137,7 +138,7 @@ TOOLS = [
     ("0 preflight", "python3 -m engine.pipeline preflight", "tests on both engines"),
     ("1 intake", "data/intake/EVENTS_FORM.md; python3 -m engine.intake check FILE", "events BEFORE any chart statement"),
     ("1b birth time", "python3 -m engine.rectify scan ...", "when the time is a window (Rule 22)"),
-    ("2 compute", "python3 -m engine.pipeline start SLUG ...", "worksheet sections 1-20 + findings register"),
+    ("2 compute", "python3 -m engine.pipeline start SLUG ...", "worksheet sections 1-24 + findings register"),
     ("2b synthesis", "python3 -m engine.synthesis DATE TIME LAT LON TZ --sex S --forecast N", "joined picture and windows (Rule 26)"),
     ("2c annual chart", "python3 -m engine.tajika DATE TIME LAT LON TZ --year Y", "the year ahead, any year"),
     ("2d matching", "engine.matching.ashtakoota / porutham / business_synastry", "two charts, stage 2 only when asked"),
