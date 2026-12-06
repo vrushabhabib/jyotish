@@ -4,8 +4,7 @@ modern, lower authority). Tajika Neelakanthi itself has no free text yet. See kb
     python3 -m engine.tajika DATE TIME LAT LON TZ --year 2027
 
 What is computed: the moment of the Sun's return; the year's chart at the birthplace; Muntha; the five candidates for the
-year lord and the selection; Tajika aspects and yogas; Harsha bala; Panchavargeeya bala (the Hadda part is NOT computed -
-Table 72 was not extracted - so the total is understated and flagged); 36 sahams; Mudda and Patyayini dashas.
+year lord and the selection; Tajika aspects and yogas; Harsha bala; Panchavargeeya bala (with the Hadda part, PVR Table 72); 36 sahams; Mudda and Patyayini dashas.
 Nothing here has been tested by us. Death-related sahams (Mrityu, Apamrityu) are computed for completeness but the
 reading guardrail forbids stating them.
 """
@@ -34,6 +33,27 @@ ASPECT = {5: ("trine", "strong benefic"), 9: ("trine", "strong benefic"), 3: ("s
           1: ("conjunction", "strong malefic"), 7: ("opposition", "strong malefic")}
 NO_REVERSE = {"Bhratri", "Mrityu", "Paradesa", "Artha", "Vyapara", "Labha"}
 NEVER_SPOKEN = {"Mrityu", "Apamrityu", "Roga"}
+
+
+HADDA = {   # PVR ch. 28 Table 72 (p. 378): (upper degree, planet) per sign
+    1: [(6, "Jupiter"), (12, "Venus"), (20, "Mercury"), (25, "Mars"), (30, "Saturn")],
+    2: [(8, "Venus"), (14, "Mercury"), (22, "Jupiter"), (27, "Saturn"), (30, "Mars")],
+    3: [(6, "Mercury"), (12, "Venus"), (17, "Jupiter"), (24, "Mars"), (30, "Saturn")],
+    4: [(7, "Mars"), (13, "Venus"), (19, "Mercury"), (26, "Jupiter"), (30, "Saturn")],
+    5: [(6, "Jupiter"), (11, "Venus"), (18, "Saturn"), (24, "Mercury"), (30, "Mars")],
+    6: [(7, "Mercury"), (17, "Venus"), (21, "Jupiter"), (28, "Mars"), (30, "Saturn")],
+    7: [(6, "Saturn"), (14, "Mercury"), (21, "Jupiter"), (28, "Venus"), (30, "Mars")],
+    8: [(7, "Mars"), (11, "Venus"), (19, "Mercury"), (24, "Jupiter"), (30, "Saturn")],
+    9: [(12, "Jupiter"), (17, "Venus"), (21, "Mercury"), (26, "Mars"), (30, "Saturn")],
+    10: [(7, "Mercury"), (14, "Jupiter"), (22, "Venus"), (26, "Saturn"), (30, "Mars")],
+    11: [(7, "Mercury"), (13, "Venus"), (20, "Jupiter"), (25, "Mars"), (30, "Saturn")],
+    12: [(12, "Venus"), (16, "Jupiter"), (19, "Mercury"), (28, "Mars"), (30, "Saturn")],
+}
+
+
+def hadda_lord(lon):
+    s = int(lon % 360 // 30) + 1; d = lon % 30
+    return next(p for up, p in HADDA[s] if d < up)
 
 
 def _sign(x): return int(x % 360 // 30) + 1
@@ -84,9 +104,12 @@ def panchavargeeya(planet, lon):
     k = {"own": 30, "friend": 15, "neutral": 15, "enemy": 7.5}[_rel(planet, _sign(lon))]
     debil = (DEEP_EXALT[planet] + 180) % 360
     u = 20 * (abs((lon - debil + 180) % 360 - 180)) / 180
+    hl = hadda_lord(lon)
+    hrel = "own" if hl == planet else ("friend" if hl in RAS["planets"][planet]["friends"] else "enemy" if hl in RAS["planets"][planet]["enemies"] else "neutral")
+    h = {"own": 15, "friend": 7.5, "neutral": 7.5, "enemy": 3.75}[hrel]
     d3 = {"own": 10, "friend": 5, "neutral": 5, "enemy": 2.5}[_rel(planet, varga_rashi(lon, 3))]
     d9 = {"own": 5, "friend": 2.5, "neutral": 2.5, "enemy": 1.25}[_rel(planet, varga_rashi(lon, 9))]
-    return round((k + u + d3 + d9) / 4, 2)
+    return round((k + u + h + d3 + d9) / 4, 2)
 
 
 def harsha(yc, planet):
@@ -141,7 +164,9 @@ def ithasala(yc, a, b):
     f, s = (a, b) if SPEED_RANK[a] > SPEED_RANK[b] else (b, a)
     df, ds = yc["planets"][f]["deg"], yc["planets"][s]["deg"]
     if abs(ds - df) > _orb(f, s): return None
-    return "ithasala" if df < ds else "eesarpha"
+    f_retro = yc["planets"][f]["speed"] < 0 and f not in ("Rahu", "Ketu")
+    if df < ds: return None if f_retro else "ithasala"           # PVR pp. 388-389 (a): a retrograde faster planet behind fails
+    return "ithasala" if f_retro else "eesarpha"                  # (c): retrograde faster planet ahead converges
 
 
 def yogas(yc):
@@ -172,6 +197,54 @@ def yogas(yc):
                 if ithasala(yc, c, a) == "ithasala" and ithasala(yc, c, b) == "ithasala":
                     if SPEED_RANK[c] > max(SPEED_RANK[a], SPEED_RANK[b]): out.append(("Nakta", f"{c} carries the matter between {a} and {b}"))
                     elif SPEED_RANK[c] < min(SPEED_RANK[a], SPEED_RANK[b]): out.append(("Yamaya", f"{c} (slower) joins {a} and {b}"))
+    out += yogas_more(yc, pairs)
+    return out
+
+
+def _strong(yc, p):
+    s = yc["planets"][p]["sign"]; d = RAS["planets"][p]
+    return s == d["exalt"]["rashi"] or s in d["own"] or panchavargeeya(p, yc["planets"][p]["lon"]) >= 10
+
+
+def yogas_more(yc, pairs):
+    """PVR ch. 29 pp. 391-394: Manahoo, Gairi-kamboola, Khallasara, Duhphali-kutta, Duttota, Thambira, Kutta, Durupha."""
+    out = []; P = yc["planets"]; ls = yc["lagna_sign"]; lag_lord = RASHI_LORD[ls - 1]
+    for (a, b), k in pairs.items():
+        if k != "ithasala": continue
+        f, sl = (a, b) if SPEED_RANK[a] > SPEED_RANK[b] else (b, a)
+        for m in ("Saturn", "Mars"):
+            if m not in (a, b) and P[m]["sign"] == P[f]["sign"] and abs(P[m]["deg"] - P[f]["deg"]) <= ORB[f]:
+                out.append(("Manahoo", f"{m} sits with {f} within its orb - the {a}-{b} ithasala is spoiled"))
+        if _strong(yc, f) and not _strong(yc, sl): out.append(("Duhphali-kutta", f"{f} strong, {sl} weak in the {a}-{b} ithasala - ambitions realised"))
+        if not _strong(yc, a) and not _strong(yc, b):
+            helpers = [c for c in SEVEN if c not in (a, b) and _strong(yc, c) and any(ithasala(yc, c, x) == "ithasala" for x in (a, b))]
+            if helpers: out.append(("Duttota", f"{a} and {b} both weak, helped by an ithasala with strong {helpers[0]} - good"))
+        bad = lambda p: _hd(ls, P[p]["sign"]) in (6, 8, 12) and (P[p]["speed"] < 0 or RAS["planets"][p]["debil"]["rashi"] == P[p]["sign"])
+        if bad(a) and bad(b): out.append(("Durupha", f"{a}-{b} ithasala between afflicted planets in 6/8/12 - powerless"))
+    mo = P["Moon"]
+    if mo["deg"] >= 29:
+        nxt = mo["sign"] % 12 + 1
+        d = RAS["planets"]["Moon"]
+        if mo["sign"] not in (d["exalt"]["rashi"], d["debil"]["rashi"]):
+            for c in SEVEN:
+                if c != "Moon" and _strong(yc, c) and _hd(nxt, P[c]["sign"]) in ASPECT:
+                    out.append(("Gairi-kamboola", f"Moon at the end of its sign will join strong {c} - realised after delay")); break
+    for p in SEVEN:
+        if P[p]["deg"] >= 29:
+            nxt = P[p]["sign"] % 12 + 1
+            for c in SEVEN:
+                if c != p and SPEED_RANK[c] < SPEED_RANK[p] and _hd(nxt, P[c]["sign"]) in ASPECT:
+                    out.append(("Thambira", f"{p} at the end of its sign meets {c} after moving on - after delay and effort")); break
+    for x in SEVEN:
+        if x in ("Moon", lag_lord): continue
+        lo, hi = sorted((P["Moon"]["lon"], P[x]["lon"]))
+        if lo < P[lag_lord]["lon"] < hi and not ithasala(yc, lag_lord, "Moon") and not ithasala(yc, lag_lord, x) and hi - lo < 30:
+            out.append(("Khallasara", f"the lagna lord {lag_lord} lies between the Moon and {x} - what {x} rules is weakened"))
+    for p in SEVEN:
+        if P[p]["sign"] == ls:
+            for c in SEVEN:
+                if c != p and _hd(ls, P[c]["sign"]) in (1, 4, 7, 10, 2, 5, 8, 11) and _strong(yc, c) and _hd(P[c]["sign"], ls) in ASPECT:
+                    out.append(("Kutta", f"{p} in the lagna seen by strong {c} - desires fulfilled (scholars differ, PVR fn 84)")); break
     return out
 
 
@@ -267,7 +340,7 @@ def markdown(natal, year):
          f"Muntha in {RASHI_NAMES[r['muntha'] - 1]}: house {r['muntha_house_from_year_lagna']} of the year's chart "
          f"({MUNTHA_EFFECT.get(r['muntha_house_from_year_lagna'], '')}), house {r['muntha_house_from_birth_lagna']} from the birth lagna.  ",
          f"Year lord: **{r['year_lord']}** - {r['year_lord_how']}.\n",
-         "| Candidate | Why | Aspect on the year's lagna | Panchavargeeya (4 of 5 parts) |", "|---|---|---|---|"]
+         "| Candidate | Why | Aspect on the year's lagna | Panchavargeeya |", "|---|---|---|---|"]
     for c in r["candidates"]:
         L.append(f"| {c['planet']} | {c['why']} | {c['aspect_on_lagna']} ({c['kind']}) | {c['pvb']} |")
     L += ["", "| Planet | Sign | House | Harsha (0-20) | Panchavargeeya |", "|---|---|---|---|---|"]
@@ -279,7 +352,7 @@ def markdown(natal, year):
     for k in KEY_SAHAMS:
         s = r["sahams"][k]; L.append(f"| {k} | {s['sign_name']} | {s['house']} | {s['lord']} |")
     L += ["", "Mudda dasha: " + "; ".join(f"{x['lord']} {f(x['from'])}-{f(x['to'])}" for x in r["mudda"]),
-          "", "- Panchavargeeya is computed without the Hadda part (table not extracted); neutral signs are scored as friends - our convention.",
+          "", "- Panchavargeeya includes the Hadda part (PVR Table 72, extracted 7 Dec 2026); neutral signs are scored as friends - our convention.",
           "- Saham houses use equal houses from the year's lagna degree - our convention. Death and illness sahams are computed but never spoken.",
           "- Nothing in this section has been tested by us; Tajika Neelakanthi has not been read."]
     return "\n".join(L)

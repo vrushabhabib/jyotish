@@ -59,8 +59,8 @@ The engine calculates and measures; the reader (Claude) interprets, asks and exp
 All earlier chart files, readings, forecasts and the old ledger are in `data/archive/2026-11-13/` and are **not an input**. New readings use new birth data plus the person's own stored answers only. Rules: `kb/readings/full-reading-protocol.md` section 9.
 
 ## 6c. The whole process on one page (7 Dec 2026)
-Run `python3 -m engine.pipeline tools` for the map of every tool and its step. Every worksheet now has sections 1-24 (17 other
-dashas, 18 running annual chart, 19 remedies, 20 transit blocking points, 21 house chapters, 22 karakamsa/arudha/upapada, 23 reading the periods, 24 strength grades and transit refinements). On demand: `engine.muhurta` (choosing a time),
+Run `python3 -m engine.pipeline tools` for the map of every tool and its step. Every worksheet now has sections 1-25 (17 other
+dashas, 18 running annual chart, 19 remedies, 20 transit blocking points, 21 house chapters, 22 karakamsa/arudha/upapada, 23 reading the periods, 24 strength grades and transit refinements, 25 Yogi/Avayogi, Pushkara navamsa, D5-D11, D60 parts). On demand: `engine.muhurta` (choosing a time),
 `engine.tajika --year Y`, `engine.samhita YEAR`, `engine.matching.porutham`, `engine.prashna`. Scripts must pass
 `engine.complete` with 39 headings. Sources and their authority: `kb/sources/added-2026-12-07.md`.
 

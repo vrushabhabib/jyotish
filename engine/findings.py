@@ -78,7 +78,8 @@ RULES = {
     "house_lords_in_houses_vyj": {"source": "Vriddha Yavana Jataka part two, ch. 40-71", "status": "pending", "what": "not read - searched 13 Nov 2026: no free e-text found; only a printed edition for sale, which the source rule excludes"},
     "saravali": {"source": "Saravali of Kalyanavarman, Nirnaya Sagar Press edition (1928), page text at jainqq.org/pagetext/Saravali/009887/1 to 268", "status": "pending", "what": "FOUND free online 13 Nov 2026, NOT yet read - about 268 pages, needs the browser"},
     "dashas_bphs": {"text_quality": "BPHS clean; Narayana family from PVR (modern)", "source": "BPHS 46; PVR ch. 18-21", "status": "text", "what": "seven conditional star dashas, Chakra, Sthira, Trikona, Drig, Narayana, Lagna Kendradi, Sudasa - built 7 Dec 2026, untested; Vimshottari stays the chief"},
-    "tajika": {"text_quality": "modern (PVR ch. 27-30); Hadda table not extracted", "source": "PVR ch. 27-30", "status": "text", "what": "annual chart: year lord, Muntha, Tajika yogas, sahams, Mudda and Patyayini dashas - built 7 Dec 2026, untested"},
+    "tajika": {"text_quality": "modern (PVR ch. 27-30, Hadda Table 72 added in round 3)", "source": "PVR ch. 27-30", "status": "text", "what": "annual chart: year lord, Muntha, 16 Tajika yogas, sahams, Mudda and Patyayini dashas - built 7 Dec 2026, untested"},
+    "sphutas": {"text_quality": "modern web (Yogi, Pushkara navamsa); PVR ch. 6 (D5-D11); BPHS 6.34-40 names via agent, marks from Wikipedia", "source": "dekhopanchang.com; aaps.space; PVR ch. 6; BPHS 6.34-40", "status": "text", "what": "Yogi/Avayogi/Duplicate Yogi, Pushkara navamsa, D5/D6/D8/D11, D60 part names - built 7 Dec 2026 round 3, untested"},
     "muhurta": {"text_quality": "read through an agent from GRETIL; PVR table extraction scrambled", "source": "Vivahapatala; Yogayatra; Brihat Samhita 97-99; PVR ch. 36", "status": "text", "what": "choosing a time (engine.muhurta) - built 7 Dec 2026, untested; log chosen times in the ledger"},
     "porutham": {"text_quality": "modern web source; almanacs differ", "source": "hindutone.com; Vivahapatala 25-26", "status": "text", "what": "South Indian ten-point match - built 7 Dec 2026"},
     "gochara_vedha": {"text_quality": "Phaladeepika 26 via English summary; Sun and Mercury pairs [?]", "source": "Phaladeepika 26; jagannathhora.com", "status": "text", "what": "transit blocking points - built 7 Dec 2026, untested"},
@@ -93,7 +94,7 @@ RULES = {
     "muhurta_chintamani": {"source": "Muhurta Chintamani", "status": "pending", "what": "only manuscript images (UPenn Ms. Coll. 390 item 693 and others); no clean free text"},
     "sarvatobhadra": {"source": "Sarvatobhadra chakra (Narapati Jayacharya)", "status": "pending", "what": "not built - the only free description (Wikipedia) is garbled for the grid"},
     "kala_dasha": {"source": "BPHS 46.44-49", "status": "pending", "what": "not built - the scaling verse is unclear in our copy"},
-    "small_points": {"source": "various", "status": "pending", "what": "Pushkara navamsa list, Dagdha signs, Avayogi point: no free source found 7 Dec 2026 (Lajjitadi = BPHS 45 six moods, already computed). Also not built: Manduka and Panchasvara dashas (step pattern / vowel table not in our notes)"},
+    "small_points": {"source": "various", "status": "pending", "what": "still not built after three searches (7 Dec 2026): Dagdha signs (the only free page keeps its roster in an image); Manduka, Panchasvara and Kala dashas (BPHS 46 page blocked by an unanswered approval; notes lack the step pattern / vowel table / scaling); PVR D81-D150 and drekkana variants (not in the book). Pushkara navamsa and Avayogi were BUILT in round 3 (engine/sphutas.py)"},
     "prashna_marga": {"source": "Prashna Marga; Uttara Kalamrita; Sarvartha Chintamani; Hora Ratna", "status": "pending", "what": "no free text found"},
     "jaimini": {"source": "Jaimini (Upadesha) sutras", "status": "pending", "what": "not read - only manuscript images (UPenn Ms. Coll. 390 items 700, 706) and paid editions found; no clean free text yet"},
     # --- the calendar and the tables (added 13 Nov 2026: a reading may only state what is in the register) -----
@@ -396,7 +397,7 @@ def added(r, out):
 def added_round2(r, out):
     """Findings of the second round of 7 Dec 2026 (modules built from the coverage audit). All 'note' weight."""
     c = r["chart"]
-    for mod, kw in (("bphs_houses", {"sex": r.get("sex")}), ("jaimini_results", {}), ("dasha_reading", {}), ("chart_extras", {})):
+    for mod, kw in (("bphs_houses", {"sex": r.get("sex")}), ("jaimini_results", {}), ("dasha_reading", {}), ("chart_extras", {}), ("sphutas", {})):
         try:
             m = __import__(f"engine.{mod}", fromlist=["findings"])
             for f in m.findings(c, **kw):

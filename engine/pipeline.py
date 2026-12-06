@@ -138,7 +138,7 @@ TOOLS = [
     ("0 preflight", "python3 -m engine.pipeline preflight", "tests on both engines"),
     ("1 intake", "data/intake/EVENTS_FORM.md; python3 -m engine.intake check FILE", "events BEFORE any chart statement"),
     ("1b birth time", "python3 -m engine.rectify scan ...", "when the time is a window (Rule 22)"),
-    ("2 compute", "python3 -m engine.pipeline start SLUG ...", "worksheet sections 1-24 + findings register"),
+    ("2 compute", "python3 -m engine.pipeline start SLUG ...", "worksheet sections 1-25 + findings register"),
     ("2b synthesis", "python3 -m engine.synthesis DATE TIME LAT LON TZ --sex S --forecast N", "joined picture and windows (Rule 26)"),
     ("2c annual chart", "python3 -m engine.tajika DATE TIME LAT LON TZ --year Y", "the year ahead, any year"),
     ("2d matching", "engine.matching.ashtakoota / porutham / business_synastry", "two charts, stage 2 only when asked"),

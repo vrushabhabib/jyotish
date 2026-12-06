@@ -87,3 +87,18 @@ def test_remedies_never_a_malefic_gem():
 def test_checklist_has_new_headings():
     assert len(ASPECTS) == 39
     assert "intimacy and physical compatibility" in missing("## Self\n")
+
+
+def test_hadda_table_rows_close_and_lord():
+    assert all(r[-1][0] == 30 and len(r) == 5 for r in TJ.HADDA.values())
+    assert TJ.hadda_lord(3.0) == "Jupiter" and TJ.hadda_lord(359.0) == "Saturn"
+
+
+def test_sphutas_divisions_pvr():
+    from engine import sphutas as SP
+    assert SP.d8(60.1) == 5 and SP.d8(210.1) == 9          # dual Gemini starts at Leo; fixed Scorpio at Sagittarius
+    assert SP.d6(0.1) == 1 and SP.d6(30.1) == 7             # odd from Aries, even from Libra
+    assert SP.d5(0.1) == 1 and SP.d5(30.1) == 2
+    assert len(SP.D60_NAMES) == 60 and len(SP.D60_WIKI) == 60
+    assert SP.d60_part(0.1)["name"] == "Ghora" and SP.d60_part(30.1)["name"] == "Chandrarekha"   # even sign reversed
+    y = SP.yogi(C); assert abs((y["avayogi_point"] - y["yogi_point"]) % 360 - 186.667) < 0.02

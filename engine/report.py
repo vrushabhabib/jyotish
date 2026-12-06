@@ -542,7 +542,8 @@ def added_sections_md(r):
                       ("21", lambda: __import__("engine.bphs_houses", fromlist=["markdown"]).markdown(c, r.get("sex"))),
                       ("22", lambda: __import__("engine.jaimini_results", fromlist=["markdown"]).markdown(c)),
                       ("23", lambda: __import__("engine.dasha_reading", fromlist=["markdown"]).markdown(c)),
-                      ("24", lambda: __import__("engine.chart_extras", fromlist=["markdown"]).markdown(c))):
+                      ("24", lambda: __import__("engine.chart_extras", fromlist=["markdown"]).markdown(c)),
+                      ("25", lambda: __import__("engine.sphutas", fromlist=["markdown"]).markdown(c))):
         try:
             L.append(fn())
         except Exception as e:                                  # noqa: BLE001

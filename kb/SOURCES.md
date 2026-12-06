@@ -64,3 +64,12 @@ Not available as a clean free Sanskrit text (searched 12 Nov 2026) and therefore
 | hindutone.com, onlinejyotish.com, jagannathhora.com | porutham, Rahu kalam, tara list, transit vedha pairs | free to read; modern practice, lowest authority |
 | Phaladeepika ch. 26, Kapoor's English (jyotishvidya.com PDF) | transit vedha | free to read; summary only - re-read in our Sanskrit copy |
 Still no free text (7 Dec 2026): Jaimini Upadesha Sutras, Tajika Neelakanthi, Muhurta Chintamani (manuscript images only), Prashna Marga, Uttara Kalamrita, Sarvartha Chintamani, Hora Ratna.
+
+## Terms warning found 7 Dec 2026 - sanskritdocuments.org
+A fetching agent reported that sanskritdocuments.org pages now state that automated scraping, bulk downloading, or ingesting
+their files into external apps or AI models is prohibited without written permission. Most of our Sanskrit readings
+(Parashara, Phaladeepika, Brihat Jataka, Jataka Parijata and others) came from that site. Our practice so far - reading,
+translating in our own words and citing, never storing the Sanskrit - may or may not be within those terms. OPEN: the
+owner should decide whether to ask the site for written permission or move to other free editions (GRETIL carries
+Brihat Jataka and Brihat Samhita; Sanskrit Wikisource carries Laghu Parashari). No new text was taken from the site
+after this was found except the D60 names of BPHS 6.34-40.
