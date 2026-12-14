@@ -72,7 +72,7 @@ def missing(text):
 PARTS = {"the good": r"\*\*the good", "the challenge": r"\*\*the challenge", "why": r"\*\*why", "how": r"\*\*how"}
 EXEMPT = ("said once", "honest", "method", "how this script", "checked", "predictions on record", "never said", "cannot say",
           "quick answers", "when", "the past", "age by age", "best and hardest", "right now", "the picture", "verdict", "in short",
-          "at a glance", "how this was made")
+          "at a glance", "how this was made", "period by period", "how this reading")
 
 
 def unbalanced(text):
@@ -86,8 +86,9 @@ def unbalanced(text):
         miss = [k for k, rx in PARTS.items() if not re.search(rx, b)]
         if miss: out.append((cur, miss))
     for l in text.splitlines():
-        if l.startswith("## "):
-            flush(); cur, body = l[3:].strip(), []
+        m = re.match(r"#{1,2} (.*)", l)       # top-level (# PART n) and second-level headings both open a section (fixed 15 Dec 2026)
+        if m:
+            flush(); cur, body = m.group(1).strip(), []
         elif cur is not None:
             body.append(l)
     flush()

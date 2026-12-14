@@ -283,3 +283,8 @@ never-said. The balance must be real: if an area has little good, say the little
 
 ## Rule 28 (24 Nov 2026) - a written reading explains, it does not list
 The owner rejected a bullet-point PDF as too technical. Written readings use the "Your Birth Chart, Explained" style (protocol section 1): a connected "The astrology." paragraph, then "In plain words." prose that walks through each aspect, joins the dots, and gives the good, the challenge, why and how. Checked by `python3 -m engine.complete SOURCE.md --prose` (bullets at most 20% of body lines).
+
+## Audit, 15 Dec 2026 - two errors found while rerunning the owner's chart
+1. Strength was quoted from the AstroSage/Raman column in the readings of 17-22 Nov (Sun "strongest", Saturn "second"). By the texts' ratio (BPHS 27.32-33, the column this project quotes) the order is Saturn, Mars, Moon, Jupiter, Sun, Venus, Mercury. Always quote the "Rank" column of worksheet section 9, never the AstroSage column.
+2. The Mars-rule verdict said "present but cancelled" when Mars was clear of the lagna lists and present only from the Moon/Venus. engine.analysis.manglik now names the count the verdict rests on (test added).
+Also fixed: engine.complete's balance check read only second-level headings, so readings written with "# PART n" headings were not checked; it now reads both levels (test added).

@@ -59,3 +59,17 @@ def test_pointy_flags_bullet_lists_and_passes_prose():
     from engine.complete import pointy
     assert pointy("---\ntitle: x\n---\n# PART 1\n- a\n- b\n- c\nOne line of prose.\n") is not None
     assert pointy("---\ntitle: x\n---\n# PART 1\nA paragraph that explains.\nAnother one.\n- one point\nMore prose.\nAnd more.\nStill more.\n") is None
+
+
+def test_manglik_verdict_names_popular_count_when_lagna_count_is_clear():
+    from engine.chart import build_chart
+    from engine.analysis import View, manglik
+    m = manglik(View(build_chart("1987-02-03", "06:28", 15.3333, 75.1333, "Asia/Kolkata")))
+    assert m["classical_lagna"] is False
+    assert m["verdict"].startswith("not present by the classical texts")
+
+
+def test_balance_check_reads_top_level_headings_too():
+    from engine.complete import unbalanced
+    txt = "# Money\n**The good.** a\n**The challenge.** b\n**Why.** c\n# Father\n**The good.** a\n**The challenge.** b\n**Why.** c\n**How.** d\n"
+    assert unbalanced(txt) == [("Money", ["how"])]

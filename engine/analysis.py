@@ -494,9 +494,18 @@ def manglik(v: View, age=None, south=True):
     matching_note = "BPHS 80.49: the combination is broken when both partners have it (classical; apply in matching)"
     if age is not None and age >= 28: claimed.append("native past 28 (one source; another calls it a myth)")
     any_dosha = any(r["dosha"] for r in res.values())
-    verdict = ("none" if not any_dosha else "present but cancelled (classical ground)" if classical
-               else "present; only later-list mitigations apply" if claimed else "present")
-    return {"from": res, "present": any_dosha, "cancellations": classical + claimed,
+    # The texts count from the lagna only (BPHS 80.47: 1,4,7,8,12; JP 14.34: 2,12,7,4,8). Counting from the Moon or
+    # Venus is popular practice. The verdict says which count it rests on (gap found 17 Nov, fixed 15 Dec 2026).
+    classical_lagna = res["lagna"]["bphs"] or res["lagna"]["southern"]
+    if not any_dosha:
+        verdict = "none"
+    elif not classical_lagna:
+        verdict = ("not present by the classical texts (counted from the lagna); present only in the popular count from "
+                   + " and ".join(k.capitalize() for k in ("moon", "venus") if res[k]["dosha"]))
+    else:
+        verdict = ("present but cancelled (classical ground)" if classical
+                   else "present; only later-list mitigations apply" if claimed else "present")
+    return {"from": res, "present": any_dosha, "classical_lagna": classical_lagna, "cancellations": classical + claimed,
             "cancellations_classical": classical, "cancellations_claimed": claimed,
             "base_rate": "about 50% of charts from lagna, 75% from lagna or Moon - weak evidence alone",
             "matching_note": matching_note,
