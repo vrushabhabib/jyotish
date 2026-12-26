@@ -288,3 +288,7 @@ The owner rejected a bullet-point PDF as too technical. Written readings use the
 1. Strength was quoted from the AstroSage/Raman column in the readings of 17-22 Nov (Sun "strongest", Saturn "second"). By the texts' ratio (BPHS 27.32-33, the column this project quotes) the order is Saturn, Mars, Moon, Jupiter, Sun, Venus, Mercury. Always quote the "Rank" column of worksheet section 9, never the AstroSage column.
 2. The Mars-rule verdict said "present but cancelled" when Mars was clear of the lagna lists and present only from the Moon/Venus. engine.analysis.manglik now names the count the verdict rests on (test added).
 Also fixed: engine.complete's balance check read only second-level headings, so readings written with "# PART n" headings were not checked; it now reads both levels (test added).
+
+## Audit, 26 Dec 2026 - two register lines that contradicted our own record
+1. `D.Mars.marriage` said "present" even when the verdict was "not present by the classical texts". The line now prints the verdict itself.
+2. `M.direction` still said the subject of a period has "a faint edge". The stranger tests of 17 and 21 Nov 2026 put it at chance. The line now says so; no reading may quote the five-person edge without that result.

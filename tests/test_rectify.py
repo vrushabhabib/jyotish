@@ -73,3 +73,18 @@ def test_balance_check_reads_top_level_headings_too():
     from engine.complete import unbalanced
     txt = "# Money\n**The good.** a\n**The challenge.** b\n**Why.** c\n# Father\n**The good.** a\n**The challenge.** b\n**Why.** c\n**How.** d\n"
     assert unbalanced(txt) == [("Money", ["how"])]
+
+
+def test_register_mars_line_and_timing_line_agree_with_the_worksheet():
+    """26 Dec 2026: the register said the Mars rule was 'present' for a chart the worksheet called clear by the texts, and
+    still quoted the timing edge that two stranger samples had removed."""
+    src = open("engine/findings.py", encoding="utf-8").read()
+    assert "Mars placement counted for marriage is present" not in src
+    assert "Mars rule for marriage: " in src and "at chance on two samples of strangers" in src
+
+
+def test_balance_check_skips_the_document_title():
+    from engine.complete import unbalanced
+    good = "**The good.** a\n**The challenge.** b\n**Why.** c\n**How.** d\n"
+    assert unbalanced("# Name - Reading\nBorn somewhere\n## Money\n" + good) == []
+    assert unbalanced("# Name\n## Money\nonly text\n")

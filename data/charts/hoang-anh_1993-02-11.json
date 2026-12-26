@@ -1,0 +1,818 @@
+{
+ "name": "Hoang Anh",
+ "sex": "F",
+ "date": "1993-02-11",
+ "time": "11:30",
+ "lat": 10.8167,
+ "lon": 106.6167,
+ "tz": "Asia/Ho_Chi_Minh",
+ "place": "Ho Chi Minh City",
+ "time_confidence": "from the AstroSage kundli (11:30:03); source not asked; rising sign changes about 11:40",
+ "computed": {
+  "schema_version": 4,
+  "generated": "2026-12-26",
+  "engine": {
+   "backend": "swisseph",
+   "ayanamsa_lahiri": 23.7609
+  },
+  "birth": {
+   "date": "1993-02-11",
+   "time": "11:30",
+   "lat": 10.8167,
+   "lon": 106.6167,
+   "tz": "Asia/Ho_Chi_Minh"
+  },
+  "lagna": {
+   "rashi": "Mesha",
+   "deg": "27°37'06\"",
+   "nakshatra": "Krittika",
+   "d9": 9,
+   "d10": 10,
+   "d7": 7
+  },
+  "planets": {
+   "Sun": {
+    "rashi": "Makara",
+    "deg": "28°42'05\"",
+    "nakshatra": "Dhanishta",
+    "pada": 2,
+    "house": 10,
+    "dignity": "Enemy's sign",
+    "retro": false,
+    "combust": false,
+    "d9": 6
+   },
+   "Moon": {
+    "rashi": "Kanya",
+    "deg": "27°23'03\"",
+    "nakshatra": "Chitra",
+    "pada": 2,
+    "house": 6,
+    "dignity": "Friend's sign",
+    "retro": false,
+    "combust": false,
+    "d9": 6
+   },
+   "Mars": {
+    "rashi": "Mithuna",
+    "deg": "15°01'21\"",
+    "nakshatra": "Ardra",
+    "pada": 3,
+    "house": 3,
+    "dignity": "Enemy's sign",
+    "retro": true,
+    "combust": false,
+    "d9": 11
+   },
+   "Mercury": {
+    "rashi": "Kumbha",
+    "deg": "12°23'03\"",
+    "nakshatra": "Shatabhisha",
+    "pada": 2,
+    "house": 11,
+    "dignity": "Neutral sign",
+    "retro": false,
+    "combust": true,
+    "d9": 10
+   },
+   "Jupiter": {
+    "rashi": "Kanya",
+    "deg": "20°39'32\"",
+    "nakshatra": "Hasta",
+    "pada": 4,
+    "house": 6,
+    "dignity": "Enemy's sign",
+    "retro": true,
+    "combust": false,
+    "d9": 4
+   },
+   "Venus": {
+    "rashi": "Meena",
+    "deg": "13°30'47\"",
+    "nakshatra": "Uttara Bhadrapada",
+    "pada": 4,
+    "house": 12,
+    "dignity": "Exalted",
+    "retro": false,
+    "combust": false,
+    "d9": 8
+   },
+   "Saturn": {
+    "rashi": "Makara",
+    "deg": "27°21'09\"",
+    "nakshatra": "Dhanishta",
+    "pada": 2,
+    "house": 10,
+    "dignity": "Own sign",
+    "retro": false,
+    "combust": true,
+    "d9": 6
+   },
+   "Rahu": {
+    "rashi": "Vrishchika",
+    "deg": "24°29'02\"",
+    "nakshatra": "Jyeshtha",
+    "pada": 3,
+    "house": 8,
+    "dignity": "Debilitated",
+    "retro": false,
+    "combust": false,
+    "d9": 11
+   },
+   "Ketu": {
+    "rashi": "Vrishabha",
+    "deg": "24°29'02\"",
+    "nakshatra": "Mrigashira",
+    "pada": 1,
+    "house": 2,
+    "dignity": "Debilitated",
+    "retro": false,
+    "combust": false,
+    "d9": 5
+   }
+  },
+  "panchanga": {
+   "tithi": "Krishna Panchami",
+   "paksha": "Krishna",
+   "vara": "Thursday",
+   "yoga": "Shula",
+   "karana": "Taitila",
+   "day_birth": true,
+   "nakshatra": "Chitra",
+   "pada": 2
+  },
+  "karakas": {
+   "AK": "Sun",
+   "AmK": "Moon",
+   "BK": "Saturn",
+   "MK": "Jupiter",
+   "PK": "Mars",
+   "GK": "Venus",
+   "DK": "Mercury"
+  },
+  "arudhas": {
+   "AL": {
+    "sign": "Simha",
+    "house": 5,
+    "occupants": []
+   },
+   "UL": {
+    "sign": "Dhanu",
+    "house": 9,
+    "occupants": []
+   },
+   "A7": {
+    "sign": "Simha",
+    "house": 5,
+    "occupants": []
+   },
+   "A10": {
+    "sign": "Tula",
+    "house": 7,
+    "occupants": []
+   }
+  },
+  "sav_by_house": {
+   "1": 33,
+   "2": 20,
+   "3": 31,
+   "4": 41,
+   "5": 24,
+   "6": 25,
+   "7": 25,
+   "8": 33,
+   "9": 23,
+   "10": 30,
+   "11": 31,
+   "12": 21
+  },
+  "yogas": [
+   "Malavya from Moon only",
+   "Shasha (Mahapurusha)",
+   "Gajakesari",
+   "Adhi yoga (partial)",
+   "Vesi",
+   "Raja yoga (kendra-trikona)",
+   "Raja yoga (kendra-trikona)",
+   "Raja yoga (kendra-trikona)",
+   "Vimala (Viparita)",
+   "Dhana yoga",
+   "Dhana yoga",
+   "Sun-Saturn"
+  ],
+  "doshas": {
+   "manglik": {
+    "from": {
+     "lagna": {
+      "mars_house": 3,
+      "dosha": false,
+      "bphs": false,
+      "southern": false
+     },
+     "moon": {
+      "mars_house": 10,
+      "dosha": false,
+      "bphs": false,
+      "southern": false
+     },
+     "venus": {
+      "mars_house": 4,
+      "dosha": true,
+      "bphs": true,
+      "southern": true
+     }
+    },
+    "present": true,
+    "classical_lagna": false,
+    "cancellations": [
+     "Mars is lagna lord",
+     "native past 28 (one source; another calls it a myth)"
+    ],
+    "cancellations_classical": [],
+    "cancellations_claimed": [
+     "Mars is lagna lord",
+     "native past 28 (one source; another calls it a myth)"
+    ],
+    "base_rate": "about 50% of charts from lagna, 75% from lagna or Moon - weak evidence alone",
+    "matching_note": "BPHS 80.49: the combination is broken when both partners have it (classical; apply in matching)",
+    "source": "BPHS 80.47 read in Sanskrit 12 Nov 2026: Mars in 1, 12, 4, 7 or 8 without a benefic's aspect or conjunction",
+    "verdict": "not present by the classical texts (counted from the lagna); present only in the popular count from Venus"
+   },
+   "kaal_sarp": {
+    "full": false,
+    "type": null,
+    "partial": false,
+    "planets_outside": [
+     "Moon",
+     "Mars",
+     "Jupiter"
+    ],
+    "note": "Not in BPHS/Phaladeepika; a later doctrine. A planet with Rahu/Ketu or one planet outside the arc breaks it."
+   },
+   "pitru": [
+    "Sun with Rahu/Ketu/Saturn",
+    "9th lord in 6/8/12"
+   ]
+  },
+  "vimshottari": {
+   "maha": [
+    {
+     "lord": "Mars",
+     "start": "1993-02-11",
+     "end": "1997-12-27"
+    },
+    {
+     "lord": "Rahu",
+     "start": "1997-12-27",
+     "end": "2015-12-27"
+    },
+    {
+     "lord": "Jupiter",
+     "start": "2015-12-27",
+     "end": "2031-12-27"
+    },
+    {
+     "lord": "Saturn",
+     "start": "2031-12-27",
+     "end": "2050-12-27"
+    },
+    {
+     "lord": "Mercury",
+     "start": "2050-12-27",
+     "end": "2067-12-27"
+    },
+    {
+     "lord": "Ketu",
+     "start": "2067-12-27",
+     "end": "2074-12-27"
+    },
+    {
+     "lord": "Venus",
+     "start": "2074-12-27",
+     "end": "2094-12-27"
+    },
+    {
+     "lord": "Sun",
+     "start": "2094-12-27",
+     "end": "2100-12-28"
+    },
+    {
+     "lord": "Moon",
+     "start": "2100-12-28",
+     "end": "2110-12-28"
+    }
+   ],
+   "antar_current_and_next": [
+    {
+     "md": "Jupiter",
+     "ad": "Jupiter",
+     "start": "2015-12-27",
+     "end": "2018-02-14"
+    },
+    {
+     "md": "Jupiter",
+     "ad": "Saturn",
+     "start": "2018-02-14",
+     "end": "2020-08-27"
+    },
+    {
+     "md": "Jupiter",
+     "ad": "Mercury",
+     "start": "2020-08-27",
+     "end": "2022-12-03"
+    },
+    {
+     "md": "Jupiter",
+     "ad": "Ketu",
+     "start": "2022-12-03",
+     "end": "2023-11-09"
+    },
+    {
+     "md": "Jupiter",
+     "ad": "Venus",
+     "start": "2023-11-09",
+     "end": "2026-07-10"
+    },
+    {
+     "md": "Jupiter",
+     "ad": "Sun",
+     "start": "2026-07-10",
+     "end": "2027-04-28"
+    },
+    {
+     "md": "Jupiter",
+     "ad": "Moon",
+     "start": "2027-04-28",
+     "end": "2028-08-27"
+    },
+    {
+     "md": "Jupiter",
+     "ad": "Mars",
+     "start": "2028-08-27",
+     "end": "2029-08-03"
+    },
+    {
+     "md": "Jupiter",
+     "ad": "Rahu",
+     "start": "2029-08-03",
+     "end": "2031-12-27"
+    },
+    {
+     "md": "Saturn",
+     "ad": "Saturn",
+     "start": "2031-12-27",
+     "end": "2034-12-30"
+    },
+    {
+     "md": "Saturn",
+     "ad": "Mercury",
+     "start": "2034-12-30",
+     "end": "2037-09-08"
+    },
+    {
+     "md": "Saturn",
+     "ad": "Ketu",
+     "start": "2037-09-08",
+     "end": "2038-10-18"
+    },
+    {
+     "md": "Saturn",
+     "ad": "Venus",
+     "start": "2038-10-18",
+     "end": "2041-12-18"
+    },
+    {
+     "md": "Saturn",
+     "ad": "Sun",
+     "start": "2041-12-18",
+     "end": "2042-11-30"
+    },
+    {
+     "md": "Saturn",
+     "ad": "Moon",
+     "start": "2042-11-30",
+     "end": "2044-06-30"
+    },
+    {
+     "md": "Saturn",
+     "ad": "Mars",
+     "start": "2044-06-30",
+     "end": "2045-08-09"
+    },
+    {
+     "md": "Saturn",
+     "ad": "Rahu",
+     "start": "2045-08-09",
+     "end": "2048-06-15"
+    },
+    {
+     "md": "Saturn",
+     "ad": "Jupiter",
+     "start": "2048-06-15",
+     "end": "2050-12-27"
+    }
+   ]
+  },
+  "sade_sati": [
+   [
+    "2006-11-01",
+    "2014-11-02"
+   ],
+   [
+    "2036-08-28",
+    "2044-08-29"
+   ]
+  ],
+  "yogini": [
+   {
+    "yogini": "Mangala",
+    "lord": "Moon",
+    "start": "1993-02-11",
+    "end": "1993-10-23"
+   },
+   {
+    "yogini": "Pingala",
+    "lord": "Sun",
+    "start": "1993-10-23",
+    "end": "1995-10-24"
+   },
+   {
+    "yogini": "Dhanya",
+    "lord": "Jupiter",
+    "start": "1995-10-24",
+    "end": "1998-10-24"
+   },
+   {
+    "yogini": "Bhramari",
+    "lord": "Mars",
+    "start": "1998-10-24",
+    "end": "2002-10-24"
+   },
+   {
+    "yogini": "Bhadrika",
+    "lord": "Mercury",
+    "start": "2002-10-24",
+    "end": "2007-10-24"
+   },
+   {
+    "yogini": "Ulka",
+    "lord": "Saturn",
+    "start": "2007-10-24",
+    "end": "2013-10-23"
+   },
+   {
+    "yogini": "Siddha",
+    "lord": "Venus",
+    "start": "2013-10-23",
+    "end": "2020-10-23"
+   },
+   {
+    "yogini": "Sankata",
+    "lord": "Rahu",
+    "start": "2020-10-23",
+    "end": "2028-10-23"
+   },
+   {
+    "yogini": "Mangala",
+    "lord": "Moon",
+    "start": "2028-10-23",
+    "end": "2029-10-23"
+   },
+   {
+    "yogini": "Pingala",
+    "lord": "Sun",
+    "start": "2029-10-23",
+    "end": "2031-10-24"
+   }
+  ],
+  "chara": [
+   {
+    "sign": "Mesha",
+    "years": 2,
+    "start": "1993-02-11",
+    "end": "1995-02-11"
+   },
+   {
+    "sign": "Vrishabha",
+    "years": 10,
+    "start": "1995-02-11",
+    "end": "2005-02-11"
+   },
+   {
+    "sign": "Mithuna",
+    "years": 8,
+    "start": "2005-02-11",
+    "end": "2013-02-11"
+   },
+   {
+    "sign": "Karka",
+    "years": 10,
+    "start": "2013-02-11",
+    "end": "2023-02-11"
+   },
+   {
+    "sign": "Simha",
+    "years": 7,
+    "start": "2023-02-11",
+    "end": "2030-02-11"
+   },
+   {
+    "sign": "Kanya",
+    "years": 7,
+    "start": "2030-02-11",
+    "end": "2037-02-11"
+   },
+   {
+    "sign": "Tula",
+    "years": 5,
+    "start": "2037-02-11",
+    "end": "2042-02-11"
+   },
+   {
+    "sign": "Vrishchika",
+    "years": 7,
+    "start": "2042-02-11",
+    "end": "2049-02-11"
+   },
+   {
+    "sign": "Dhanu",
+    "years": 9,
+    "start": "2049-02-11",
+    "end": "2058-02-11"
+   },
+   {
+    "sign": "Makara",
+    "years": 12,
+    "start": "2058-02-11",
+    "end": "2070-02-11"
+   },
+   {
+    "sign": "Kumbha",
+    "years": 1,
+    "start": "2070-02-11",
+    "end": "2071-02-11"
+   },
+   {
+    "sign": "Meena",
+    "years": 6,
+    "start": "2071-02-11",
+    "end": "2077-02-11"
+   }
+  ],
+  "kp": {
+   "cusp_sub_lords": {
+    "1": "Moon",
+    "2": "Rahu",
+    "3": "Saturn",
+    "4": "Ketu",
+    "5": "Rahu",
+    "6": "Mars",
+    "7": "Venus",
+    "8": "Rahu",
+    "9": "Jupiter",
+    "10": "Mercury",
+    "11": "Jupiter",
+    "12": "Mars"
+   },
+   "planet_significations": {
+    "Sun": [
+     1,
+     2,
+     5,
+     8,
+     10
+    ],
+    "Moon": [
+     1,
+     2,
+     4,
+     6,
+     8
+    ],
+    "Mars": [
+     1,
+     2,
+     7,
+     8
+    ],
+    "Mercury": [
+     3,
+     6,
+     7,
+     10
+    ],
+    "Jupiter": [
+     4,
+     5,
+     6,
+     9,
+     12
+    ],
+    "Venus": [
+     2,
+     7,
+     10,
+     11
+    ],
+    "Saturn": [
+     1,
+     2,
+     8,
+     10,
+     11
+    ],
+    "Rahu": [
+     3,
+     6,
+     7,
+     10
+    ],
+    "Ketu": [
+     1,
+     2,
+     8
+    ]
+   }
+  },
+  "chalit_shifted": {},
+  "shadbala": {
+   "Sun": {
+    "rupas": 8.45,
+    "ratio": 1.69,
+    "rank": 1,
+    "ratio_text": 1.3,
+    "rank_text": 1
+   },
+   "Moon": {
+    "rupas": 6.96,
+    "ratio": 1.16,
+    "rank": 3,
+    "ratio_text": 1.16,
+    "rank_text": 3
+   },
+   "Mars": {
+    "rupas": 5.62,
+    "ratio": 1.12,
+    "rank": 4,
+    "ratio_text": 1.12,
+    "rank_text": 4
+   },
+   "Mercury": {
+    "rupas": 7.23,
+    "ratio": 1.03,
+    "rank": 6,
+    "ratio_text": 1.03,
+    "rank_text": 6
+   },
+   "Jupiter": {
+    "rupas": 6.5,
+    "ratio": 1.0,
+    "rank": 7,
+    "ratio_text": 1.0,
+    "rank_text": 7
+   },
+   "Venus": {
+    "rupas": 6.41,
+    "ratio": 1.16,
+    "rank": 2,
+    "ratio_text": 1.16,
+    "rank_text": 2
+   },
+   "Saturn": {
+    "rupas": 5.27,
+    "ratio": 1.05,
+    "rank": 5,
+    "ratio_text": 1.05,
+    "rank_text": 5
+   }
+  },
+  "shadbala_note": "ratio_text / rank_text use the Sun's required 6.5 rupas of BPHS 27.32-33 and Jataka Parijata 2.40; ratio / rank are as AstroSage prints them",
+  "classical": {
+   "vimshopaka": {
+    "Sun": 10.9,
+    "Moon": 9.5,
+    "Mars": 12.3,
+    "Mercury": 15.5,
+    "Jupiter": 9.1,
+    "Venus": 11.6,
+    "Saturn": 13.5
+   },
+   "rays_total": 22.8,
+   "special_lagnas": {
+    "bhava_lagna": "Mesha",
+    "hora_lagna": "Karka",
+    "ghati_lagna": "Meena"
+   },
+   "states": {
+    "Sun": [
+     "distressed (enemy's sign)",
+     "crippled (with a malefic)",
+     "wicked (in a malefic's sign)"
+    ],
+    "Moon": [
+     "poor (neutral sign)"
+    ],
+    "Mars": [
+     "distressed (enemy's sign)"
+    ],
+    "Mercury": [
+     "calm (friend's sign)",
+     "wicked (in a malefic's sign)"
+    ],
+    "Jupiter": [
+     "distressed (enemy's sign)"
+    ],
+    "Venus": [
+     "blazing (exalted)"
+    ],
+    "Saturn": [
+     "at ease (own sign)",
+     "angry (with the Sun)"
+    ]
+   },
+   "moods": {
+    "Sun": [
+     "hungry",
+     "glad"
+    ],
+    "Moon": [
+     "glad"
+    ],
+    "Mars": [
+     "hungry"
+    ],
+    "Mercury": [],
+    "Jupiter": [
+     "hungry",
+     "glad"
+    ],
+    "Venus": [
+     "proud",
+     "hungry",
+     "glad"
+    ],
+    "Saturn": [
+     "hungry",
+     "agitated"
+    ]
+   },
+   "argala_unobstructed": {
+    "1": [],
+    "2": [
+     "Mars",
+     "Venus"
+    ],
+    "3": [
+     "Moon",
+     "Jupiter"
+    ],
+    "4": [],
+    "5": [
+     "Moon",
+     "Jupiter",
+     "Mars"
+    ],
+    "6": [
+     "Sun",
+     "Saturn"
+    ],
+    "7": [
+     "Sun",
+     "Saturn"
+    ],
+    "8": [
+     "Mercury",
+     "Venus"
+    ],
+    "9": [
+     "Sun",
+     "Saturn"
+    ],
+    "10": [
+     "Mercury"
+    ],
+    "11": [
+     "Mars"
+    ],
+    "12": [
+     "Mars",
+     "Sun",
+     "Saturn"
+    ]
+   },
+   "gulika": {
+    "parashara_start": "Meena",
+    "parashara_end": "Mesha",
+    "mandi_phaladeepika": "Mesha"
+   },
+   "spouse_direction": {
+    "parashara": "south",
+    "mantreshvara": [
+     "north"
+    ],
+    "both": null
+   },
+   "birth_conditions": []
+  }
+ }
+}

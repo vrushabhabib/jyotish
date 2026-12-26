@@ -78,10 +78,13 @@ EXEMPT = ("said once", "honest", "method", "how this script", "checked", "predic
 def unbalanced(text):
     """[(section heading, [missing parts])] for life-area sections lacking any of the four balance parts."""
     out, cur, body = [], None, []
+    tops = re.findall(r"^# (.*)$", text, re.M)
+    title = tops[0].strip() if len(tops) == 1 and re.search(r"^## ", text, re.M) else None
     def flush():
         if cur is None: return
         h = cur.lower()
         if any(e in h for e in EXEMPT): return
+        if title is not None and cur == title: return      # the document's own title is not a life area (26 Dec 2026)
         b = "\n".join(body).lower()
         miss = [k for k, rx in PARTS.items() if not re.search(rx, b)]
         if miss: out.append((cur, miss))

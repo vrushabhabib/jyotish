@@ -99,7 +99,7 @@ RULES = {
     "jaimini": {"source": "Jaimini (Upadesha) sutras", "status": "pending", "what": "not read - only manuscript images (UPenn Ms. Coll. 390 items 700, 706) and paid editions found; no clean free text yet"},
     # --- the calendar and the tables (added 13 Nov 2026: a reading may only state what is in the register) -----
     "period_link": {"text_quality": "calculation; link rule ours (antar-event-rules.md Rule 1)", "source": "BPHS 46 (Vimshottari), 52-60 (sub-lord's house from the dasha lord); engine link test", "status": "hint",
-                    "what": "which sub-period runs when, and which life areas its lord is strongly linked to - the SUBJECT of the period; faint edge in our tests"},
+                    "what": "which sub-period runs when, and which life areas its lord is strongly linked to - the SUBJECT of the period; a faint edge on five known people (Nov 2026) that vanished on two samples of recorded-time strangers"},
     "period_fine": {"text_quality": "calculation; third-level link rule ours and UNTESTED (antar-event-rules.md Rule 21)", "source": "BPHS 46, 61 (third-level periods); engine link test", "status": "frozen",
                     "what": "which third-level (pratyantar) period runs in which weeks and which life areas its lord is strongly linked to - shown so no level is skipped; not a prediction until Rule 21 is confirmed"},
     "transit": {"text_quality": "calculation; as a good/bad rule our tests put it at chance", "source": "Phaladeepika 26; BPHS 66-72; engine ephemeris", "status": "chance",
@@ -318,7 +318,7 @@ def named(r, out):
            + f". How common: {_common(y['name'])}.", "yoga", makers=makers, strong=strong)
     m = (a.get("doshas") or {}).get("manglik") or {}
     if m.get("present"):
-        _f(out, "D.Mars.marriage", 10, "must", "Mars placement counted for marriage is present; cancellations found: " + ("; ".join(m.get("cancellations_classical") or []) or "none in the texts") + ".", "dosha")
+        _f(out, "D.Mars.marriage", 10, "must", "Mars rule for marriage: " + str(m.get("verdict")) + "; classical cancellations: " + ("; ".join(m.get("cancellations_classical") or []) or "none in the texts") + ".", "dosha")
     ts = r.get("time_sensitivity")
     if ts:
         win = r.get("window")
@@ -329,7 +329,7 @@ def named(r, out):
             "no lagna or divisional lagna (D1, D9, D10, D7, D12, D3) changes inside that doubt" if len(ts) <= 1 else
             "a lagna or divisional lagna changes at " + ", ".join(str(x[0]) for x in ts[1:]) + " - findings resting on it are uncertain")
            + f". Dasha dates move by about {per_min:.1f} days for each minute of error in the birth time, so dates are given as seasons. Quote this before any date.", "time_doubt")
-    _f(out, "M.direction", 1, "must", "Our own tests: the SUBJECT of a period has a faint edge (26 of 37 against 20.4 for wrong charts); good/bad DIRECTION is at chance on every method tried. "
+    _f(out, "M.direction", 1, "must", "Our own tests: the SUBJECT of a period looked slightly better than chance on five known people (26 of 37 against 20.4) but was at chance on two samples of strangers with recorded birth times (17 and 21 Nov 2026); good/bad DIRECTION is at chance on every method tried. Period dates are tradition, not tested fact. "
        "State subjects; mark any direction as unsupported.", "direction")
 
 
