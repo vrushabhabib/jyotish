@@ -88,3 +88,12 @@ def test_balance_check_skips_the_document_title():
     good = "**The good.** a\n**The challenge.** b\n**Why.** c\n**How.** d\n"
     assert unbalanced("# Name - Reading\nBorn somewhere\n## Money\n" + good) == []
     assert unbalanced("# Name\n## Money\nonly text\n")
+
+
+def test_balance_check_lets_a_part_heading_open_its_sections():
+    from engine.complete import unbalanced
+    good = "**The good.** a\n**The challenge.** b\n**Why.** c\n**How.** d\n"
+    assert unbalanced("# PART 7. MONEY\n\n## Savings\n" + good + "# PART 8. HEALTH\n" + good) == []
+    # an empty part with no sections, and a section inside a part that lacks the four, are still caught
+    assert [h for h, _ in unbalanced("# PART 7. MONEY\n\n# PART 8. HEALTH\n" + good)] == ["PART 7. MONEY"]
+    assert [h for h, _ in unbalanced("# PART 7. MONEY\n\n## Savings\nonly text\n# PART 8. HEALTH\n" + good)] == ["Savings"]

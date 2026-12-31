@@ -77,11 +77,12 @@ EXEMPT = ("said once", "honest", "method", "how this script", "checked", "predic
 
 def unbalanced(text):
     """[(section heading, [missing parts])] for life-area sections lacking any of the four balance parts."""
-    out, cur, body = [], None, []
+    out, cur, body, top = [], None, [], False
     tops = re.findall(r"^# (.*)$", text, re.M)
     title = tops[0].strip() if len(tops) == 1 and re.search(r"^## ", text, re.M) else None
-    def flush():
+    def flush(before_sub=False):
         if cur is None: return
+        if before_sub and top and not "".join(body).strip(): return   # "# PART n" that only opens "## " sections; they are judged themselves (31 Dec 2026)
         h = cur.lower()
         if any(e in h for e in EXEMPT): return
         if title is not None and cur == title: return      # the document's own title is not a life area (26 Dec 2026)
@@ -91,7 +92,7 @@ def unbalanced(text):
     for l in text.splitlines():
         m = re.match(r"#{1,2} (.*)", l)       # top-level (# PART n) and second-level headings both open a section (fixed 15 Dec 2026)
         if m:
-            flush(); cur, body = m.group(1).strip(), []
+            flush(before_sub=l.startswith("## ")); cur, body, top = m.group(1).strip(), [], l.startswith("# ")
         elif cur is not None:
             body.append(l)
     flush()
